@@ -22,10 +22,11 @@
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="alternate" type="application/json" title="Writing" href="/assets/posts.json">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=c12b64d0a0">
+  <script type="speculationrules">
+    {"prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/api/*"}}, {"not": {"href_matches": "/assets/*"}}, {"not": {"selector_matches": "[download], [target=_blank]"}}]}, "eagerness": "moderate"}]}
+  </script>
   <script>
     // Set the saved look before first paint, so there is no flash.
     try { const t = localStorage.getItem("look"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}
@@ -244,7 +245,7 @@
   </div>
   <div class="sr-only" role="status" aria-live="polite" data-announce></div>
 
-  <script src="/app.js" defer></script>
-  <script src="/experiments.js" defer></script>
+  <script src="/app.js?v=c12b64d0a0" defer></script>
+  <script src="/experiments.js?v=c12b64d0a0" defer></script>
 </body>
 </html>

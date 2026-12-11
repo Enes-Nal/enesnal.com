@@ -7,6 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = path.join(ROOT, "src");
@@ -21,6 +22,13 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 
 const partial = (name) => read(`partials/${name}.html`);
 
+// One version for the CSS and scripts, from their contents. Pages ask for
+// /app.js?v=<hash>, so browsers can keep these files for a year (vercel.json)
+// and still get the new ones the moment a deploy changes them.
+const hash = createHash("sha256");
+for (const f of ["styles.css", "app.js", "banner.js", "experiments.js"]) hash.update(fs.readFileSync(path.join(ROOT, f)));
+const V = hash.digest("hex").slice(0, 10);
+
 function layout(meta, body) {
   const vars = {
     title: meta.title ? `${meta.title} · Enes Nal` : "Enes Nal",
@@ -28,9 +36,10 @@ function layout(meta, body) {
     description: meta.description || "Software engineer and founder of ClipKit. Web developer at Well-X.",
     canonical: `https://enesnal.com${meta.path || "/"}`,
     ogType: meta.ogType || "website",
-    scripts: (meta.scripts || ["/app.js"]).map((s) => `<script src="${s}" defer></script>`).join("\n  "),
+    scripts: (meta.scripts || ["/app.js"]).map((s) => `<script src="${s}?v=${V}" defer></script>`).join("\n  "),
     bodyClass: meta.bodyClass || "",
     home: meta.path === "/" ? "true" : "false",
+    v: V,
   };
   let html = partial("layout")
     .replace("{{> sprite}}", partial("sprite"))

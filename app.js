@@ -3,6 +3,7 @@
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const VER = new URL(document.currentScript?.src || location.href).search; // ?v=<build hash>
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const canHover = matchMedia("(hover: hover) and (pointer: fine)");
   const store = {
@@ -17,7 +18,7 @@
   const P = {
     clipkit: {
       name: "ClipKit", url: "https://clipkit.net", domain: "clipkit.net",
-      mark: "/assets/marks/clipkit.png", img: "clipkit",
+      mark: "/assets/marks/clipkit.webp", img: "clipkit",
       note: "A free desktop app for stream clippers. Watch Twitch and Kick side by side, clip the last 30 seconds in one press, get captioned vertical videos.",
       chips: ["Free", "Twitch + Kick", "Windows · macOS · Linux"],
     },
@@ -40,13 +41,13 @@
     },
     wellnova: {
       name: "WellNova Mobility", url: "https://www.wellnovamobility.com", domain: "wellnovamobility.com",
-      mark: "/assets/marks/wellnova.png", img: "wellnova",
+      mark: "/assets/marks/wellnova.webp", img: "wellnova",
       note: "Wheelchairs, scooters, stairlifts and lift chairs, with a showroom and test drives.",
       chips: ["Store", "Showroom", "Rentals"],
     },
     mcs: {
       name: "Mobility Care Service", url: "https://mobilitycareservice.com", domain: "mobilitycareservice.com",
-      mark: "/assets/marks/mcs.png", img: "mcs",
+      mark: "/assets/marks/mcs.webp", img: "mcs",
       note: "Certified technicians for wheelchair repair, stairlift installs, ramps and white-glove delivery.",
       chips: ["Repairs", "Installs", "Delivery"],
     },
@@ -70,15 +71,15 @@
     },
     "wellnova-role": {
       name: "WellNova Mobility", url: "https://www.wellnovamobility.com", domain: "Intern Lead",
-      mark: "/assets/marks/wellnova.png", img: "wellnova",
+      mark: "/assets/marks/wellnova.webp", img: "wellnova",
       note: "An AI voice agent that answers the phone, Make automations for leads, and a homepage that went from 8.6 MB to 1.1 MB.",
     },
     blacksmith: {
-      name: "Black Smith Trade", domain: "2022 – 2024", mark: "/assets/marks/blacksmith.png", gen: "logo", tint: "oklch(55% .14 260)",
+      name: "Black Smith Trade", domain: "2022 – 2024", mark: "/assets/marks/blacksmith.webp", gen: "logo", tint: "oklch(55% .14 260)",
       note: "Pricing scripts, an inventory database and a faster sorting system for an online book seller.",
     },
     whitetulip: {
-      name: "White Tulip Health", domain: "2020", mark: "/assets/marks/whitetulip.png", gen: "logo", tint: "oklch(70% .12 220)",
+      name: "White Tulip Health", domain: "2020", mark: "/assets/marks/whitetulip.webp", gen: "logo", tint: "oklch(70% .12 220)",
       note: "New pages for the foundation’s health webinars, and a full audit of the site.",
     },
     award: {
@@ -248,93 +249,52 @@
   }
 
   /* ------------------------------------------------------------------
-     Banner: slow-drifting value noise, ordered-dithered into dots.
-     Time comes from the wall clock, so the pattern carries on across pages.
+     Banner: drifting dithered dots. The drawing lives in /banner.js and
+     runs in a worker where the browser allows it, so it never takes
+     time away from scrolling or hovering.
      ------------------------------------------------------------------ */
   const banner = $(".banner");
   if (banner) {
-    const cv = $("canvas", banner), ctx = cv.getContext("2d");
-    const CELL = 4, DOT = 3;
-    const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + .5) / 16);
-    const P = new Uint8Array(512);
-    { // fixed seed, so every page draws the same sky
-      const p = [...Array(256).keys()]; let seed = 1337;
-      const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-      for (let i = 255; i > 0; i--) { const j = (rnd() * (i + 1)) | 0; [p[i], p[j]] = [p[j], p[i]]; }
-      for (let i = 0; i < 512; i++) P[i] = p[i & 255];
-    }
-    // 2D gradient (Perlin) noise, 0..1. Smoother than value noise: no grid-aligned edges.
-    const GX = [1, -1, 1, -1, 1.41, -1.41, 0, 0], GY = [1, 1, -1, -1, 0, 0, 1.41, -1.41];
-    const grad = (h, x, y) => GX[h & 7] * x + GY[h & 7] * y;
-    const noise = (x, y) => {
-      const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
-      const u = xf * xf * xf * (xf * (xf * 6 - 15) + 10), v = yf * yf * yf * (yf * (yf * 6 - 15) + 10);
-      const X = xi & 255, Y = yi & 255;
-      const a = grad(P[P[X] + Y], xf, yf), b = grad(P[P[X + 1] + Y], xf - 1, yf);
-      const c = grad(P[P[X] + Y + 1], xf, yf - 1), d = grad(P[P[X + 1] + Y + 1], xf - 1, yf - 1);
-      const n = a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
-      return n * .7 + .5;
-    };
-    const smooth = (e0, e1, x) => { const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
-    let cols = 0, rows = 0, img, buf, rgb = 0, shown = false, visible = true, raf = 0, last = 0;
-
+    const cv = $("canvas", banner);
+    const ready = () => banner.setAttribute("data-ready", "");
     const readColor = () => {
       const c = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
       c.fillStyle = getComputedStyle(banner).color; c.fillRect(0, 0, 1, 1);
       const [r, g, b] = c.getImageData(0, 0, 1, 1).data;
-      rgb = (b << 16) | (g << 8) | r;
+      return (b << 16) | (g << 8) | r;
     };
-    const size = () => {
-      const w = banner.clientWidth, h = banner.clientHeight;
-      cols = Math.ceil(w / CELL); rows = Math.ceil(h / CELL);
-      cv.width = cols * CELL; cv.height = rows * CELL;
-      img = ctx.createImageData(cv.width, cv.height);
-      buf = new Uint32Array(img.data.buffer);
-    };
-    const draw = (now) => {
-      const t = now / 1000, W = cv.width;
-      buf.fill(0);
-      const k = CELL / 460; // one noise unit is ~460px wide
-      for (let j = 0; j < rows; j++) {
-        const ny = j / rows;
-        const fall = Math.pow(1 - ny, 2.1);
-        const alpha = Math.round(255 * (.5 + .5 * (1 - ny)));
-        const color = (alpha << 24) | rgb;
-        const y = j * k * 1.9;
-        for (let i = 0; i < cols; i++) {
-          const x = i * k;
-          // three octaves, each rotated so their grids never line up
-          const f = noise(x + t * .03, y - t * .01) * .6
-                  + noise((x * .87 - y * .5) * 2.1 - t * .045 + 7.3, (x * .5 + y * .87) * 2.1 + t * .018) * .27
-                  + noise((x * .5 + y * .87) * 4.6 + 3.1, (y * .5 - x * .87) * 4.6 - t * .05) * .13;
-          const d = smooth(.44, .62, f) * fall * 1.4 + fall * .05;
-          if (d <= BAYER[((j & 3) << 2) | (i & 3)]) continue;
-          let o = j * CELL * W + i * CELL;
-          for (let r = 0; r < DOT; r++, o += W) { buf[o] = color; buf[o + 1] = color; buf[o + 2] = color; }
-        }
-      }
-      ctx.putImageData(img, 0, 0);
-      if (!shown) { shown = true; banner.setAttribute("data-ready", ""); }
-    };
-    const clock = () => Date.now() % 1e9; // wall clock: the drift continues from page to page
-    const loop = (now) => {
-      raf = 0;
-      if (!visible || document.hidden || reduce.matches) return;
-      if (now - last > 50) { last = now; draw(clock()); } // ~20fps is plenty for a slow drift
-      raf = requestAnimationFrame(loop);
-    };
-    const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
-    readColor(); size(); draw(clock());
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) kick(); }).observe(banner);
-    document.addEventListener("visibilitychange", kick);
-    reduce.addEventListener?.("change", () => { draw(clock()); kick(); });
+    let post;
+    if (cv.transferControlToOffscreen && window.Worker) {
+      const w = new Worker("/banner.js" + VER);
+      w.onmessage = ready;
+      const off = cv.transferControlToOffscreen();
+      w.postMessage({ canvas: off }, [off]);
+      post = (m) => w.postMessage(m);
+    } else {
+      let b, queued = {};
+      post = (m) => (b ? b.set(m) : Object.assign(queued, m));
+      const s = document.createElement("script");
+      s.src = "/banner.js" + VER;
+      s.onload = () => { b = window.makeBanner(cv, ready); b.set(queued); };
+      document.head.append(s);
+    }
+    let visible = true, scrolling = false, st = 0;
+    const pause = () => post({ pause: !visible || document.hidden || scrolling });
+    post({ w: banner.clientWidth, h: banner.clientHeight, color: readColor(), reduce: reduce.matches, pause: false });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; pause(); }).observe(banner);
+    document.addEventListener("visibilitychange", pause);
+    // Hold still while the page scrolls: the banner is leaving view anyway
+    addEventListener("scroll", () => {
+      if (!scrolling) { scrolling = true; pause(); }
+      clearTimeout(st); st = setTimeout(() => { scrolling = false; pause(); }, 160);
+    }, { passive: true });
+    reduce.addEventListener?.("change", () => post({ reduce: reduce.matches }));
     let rs = 0;
-    addEventListener("resize", () => { clearTimeout(rs); rs = setTimeout(() => { if (Math.ceil(banner.clientWidth / CELL) !== cols) { size(); draw(clock()); } }, 120); });
+    addEventListener("resize", () => { clearTimeout(rs); rs = setTimeout(() => post({ w: banner.clientWidth, h: banner.clientHeight }), 120); });
     // Recolour when the look changes (light-dark() resolves per theme)
-    const recolor = () => requestAnimationFrame(() => { readColor(); draw(clock()); });
+    const recolor = () => requestAnimationFrame(() => post({ color: readColor() }));
     new MutationObserver(recolor).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
     dark.addEventListener?.("change", recolor);
-    kick();
   }
 
   /* ------------------------------------------------------------------
@@ -448,7 +408,8 @@
 
     progress(); show(pick());
     document.fonts?.ready.then(() => show(state));
-    addEventListener("scroll", () => { progress(); locate(); }, { passive: true });
+    let sf = 0; // one measurement per frame, however often scroll fires
+    addEventListener("scroll", () => { sf ||= requestAnimationFrame(() => { sf = 0; progress(); locate(); }); }, { passive: true });
     addEventListener("resize", progress);
     island.addEventListener("click", () => {
       if (state === "note" && note?.href) return void open(note.href, "_blank", "noopener");
@@ -462,7 +423,9 @@
 
     // A post on X from the last hour shows once per visit (see api/tweet.js)
     const ago = (ms) => { const m = Math.max(1, Math.round(ms / 60000)); return m < 60 ? `${m}m ago` : "1h ago"; };
-    fetch("/api/tweet").then((r) => (r.ok ? r.json() : null)).then((d) => {
+    // A hovered link may prerender this page; wait until it is really shown
+    new Promise((r) => (document.prerendering ? addEventListener("prerenderingchange", r, { once: true }) : r()))
+      .then(() => fetch("/api/tweet")).then((r) => (r.ok ? r.json() : null)).then((d) => {
       const t = d?.tweet;
       if (!t) return;
       const age = Date.now() - Date.parse(t.at);
@@ -721,10 +684,13 @@
   }, { passive: true });
   document.addEventListener("mouseout", (e) => { if (!e.relatedTarget) closePP(); });
   addEventListener("blur", closePP);
-  addEventListener("scroll", () => { if (mx > -999) hitTest(document.elementFromPoint(mx, my)); }, { passive: true });
-  // Warm the images so the first hover is instant
+  let hf = 0;
+  addEventListener("scroll", () => { if (mx > -999) hf ||= requestAnimationFrame(() => { hf = 0; hitTest(document.elementFromPoint(mx, my)); }); }, { passive: true });
+  // Warm the images so the first hover is instant. Only where hover cards can
+  // open (a mouse), only once the page has loaded, and never on Save-Data.
   const warm = () => Object.keys(P).forEach((k) => { if (P[k].img) new Image().src = `/assets/previews/${P[k].img}.webp`; });
-  if (window.requestIdleCallback) requestIdleCallback(warm, { timeout: 3000 }); else setTimeout(warm, 1500);
+  const idle = () => (window.requestIdleCallback ? requestIdleCallback(warm, { timeout: 4000 }) : setTimeout(warm, 1500));
+  if (canHover.matches && !navigator.connection?.saveData) document.readyState === "complete" ? idle() : addEventListener("load", idle, { once: true });
 
   /* ------------------------------------------------------------------
      Projects: list or grid
