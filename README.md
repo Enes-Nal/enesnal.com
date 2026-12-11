@@ -1,9 +1,26 @@
 # enesnal.com
 
-Personal resume site for Mustafa Enes Nalbantoglu. Plain HTML, CSS and a little JavaScript, no build step. Deployed on Vercel.
+Personal site of Enes Nal. Plain HTML, CSS and JavaScript with a tiny zero-dependency build step. Deployed on Vercel.
 
-Run locally:
+- `src/`: the source. Edit here, never the generated HTML.
+  - `src/partials/`: layout, icon sprite, identity header, footer
+  - `src/pages/`: the home page and the experiments page
+  - `src/blog/*.md`: posts with `title`, `date`, `summary` frontmatter (`status: soon` lists it as coming soon, `status: draft` hides it)
+- `scripts/build.mjs`: turns `src/` into `index.html`, `experiments.html`, `blog/*.html` and `assets/posts.json`
+- `styles.css`, `app.js`, `experiments.js`: styles and behaviour
+- `demos/`: standalone demo pages embedded by the experiments page
+- `api/activity.js`: Vercel function that serves the public GitHub contribution calendar (cached 6 h at the edge)
+- `api/tweet.js`: Vercel function that returns the latest post from @enescreates if it is under an hour old, for the status island (cached 5 min at the edge). Needs `X_BEARER_TOKEN` set in Vercel → Project → Settings → Environment Variables; without it the island simply never shows a post. `X_USER_ID` is optional.
+- `assets/activity.json`: fallback snapshot, refresh with `node scripts/activity-snapshot.cjs`
+- `assets/previews/`: 960×480 screenshots used by the hover cards
+- `DESIGN.md`: the design system
+
+Build and run locally (the activity board falls back to the snapshot):
 
 ```bash
-python3 -m http.server 4321
+node scripts/build.mjs
+node scripts/serve.mjs   # clean URLs like Vercel, on :4321
+TWEET_DEMO=1 node scripts/serve.mjs   # same, with a sample post in the island
 ```
+
+The generated files are committed, so Vercel serves them as they are. Run the build before you commit.

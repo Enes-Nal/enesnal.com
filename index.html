@@ -1,405 +1,480 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-home="true">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Enes Nalbantoglu</title>
-  <meta name="description" content="Mustafa Enes Nalbantoglu — CS at Arizona State University (4.0). Software engineer building AI tools, full-stack apps and automation.">
-  <meta name="theme-color" content="#f4f4f5">
-  <meta property="og:title" content="Enes Nalbantoglu">
-  <meta property="og:description" content="CS at ASU. I build AI tools, full-stack apps and automation.">
-  <meta property="og:url" content="https://enesnal.com">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101012">
+  <title>Enes Nal</title>
+  <meta name="description" content="Software engineer and founder of ClipKit. Web developer at Well-X. Based in Arizona.">
+  <link rel="canonical" href="https://enesnal.com/">
   <meta property="og:type" content="website">
-  <link rel="canonical" href="https://enesnal.com">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:site_name" content="Enes Nal">
+  <meta property="og:title" content="Enes Nal">
+  <meta property="og:description" content="Software engineer and founder of ClipKit. Web developer at Well-X. Based in Arizona.">
+  <meta property="og:url" content="https://enesnal.com/">
+  <meta property="og:image" content="https://enesnal.com/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@enescreates">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="alternate" type="application/json" title="Writing" href="/assets/posts.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
+  <script>
+    // Set the saved look before first paint, so there is no flash.
+    try { const t = localStorage.getItem("look"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}
+  </script>
 </head>
-<body>
-  <!-- Icon sprite (Lucide paths) -->
+<body class="">
+  <!-- Built by scripts/build.mjs from src/. Edit there, then run: node scripts/build.mjs -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
-      <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
-      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></symbol>
-      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
-      <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
-      <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></symbol>
-      <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8M10 9H8"/></symbol>
-      <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
-      <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
-      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
-      <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
-      <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></symbol>
-      <symbol id="i-film" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18M3 7.5h4M3 12h18M3 16.5h4M17 3v18M17 7.5h4M17 16.5h4"/></symbol>
-      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></symbol>
-      <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
-      <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
-      <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
-      <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
-      <symbol id="i-thumb" viewBox="0 0 24 24"><path d="M7 10v12M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78L17.75 3Zm-1.08 16.18h1.7L7.4 4.73H5.58l11.1 14.45Z"/></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.04a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="3"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></g></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></symbol>
+      <symbol id="i-system" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2.5"/><path d="M8 21h8M12 17v4"/></g></symbol>
+      <symbol id="i-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3.3 2.7 8.7 2.7 12 0v-5M22 10v6"/></g></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+      <symbol id="i-bot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="12" x="4" y="8" rx="3"/><path d="M12 8V4M9 13v1M15 13v1M2 14h2M20 14h2"/></g></symbol>
+      <symbol id="m-wellx" viewBox="0 0 64 64"><rect width="64" height="64" fill="#1f7a4d"/><path d="M22 22l20 20M42 22 22 42" stroke="#f6e7bf" stroke-width="7" stroke-linecap="round"/></symbol>
+      <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+      <symbol id="i-award" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></g></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></g></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></g></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+      <symbol id="i-flask" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6M10 3v6.5L4.6 18.4A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.4-2.6L14 9.5V3M7.5 15h9"/></symbol>
+      <symbol id="m-cozy" viewBox="0 0 64 64"><defs><linearGradient id="cz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb648"/><stop offset="1" stop-color="#ff6a2b"/></linearGradient></defs><rect width="64" height="64" fill="#17120f"/><path d="M41 23.5a11 11 0 1 0 0 17" fill="none" stroke="url(#cz)" stroke-width="7" stroke-linecap="round"/><circle cx="44.5" cy="32" r="3.6" fill="url(#cz)"/></symbol>
     </defs>
   </svg>
 
-  <div class="progress" aria-hidden="true"></div>
 
-  <header class="nav">
-    <a class="logo" href="#top">enes<span>.</span></a>
-    <nav aria-label="Sections">
-      <a href="#work">Work</a>
-      <a href="#projects">Projects</a>
-      <a href="#about">About</a>
-    </nav>
-    <div class="nav-right">
-      <a class="btn btn-dark btn-pill" href="/resume.pdf" target="_blank" rel="noopener">
-        <svg class="ic"><use href="#i-file"/></svg>Resume
-      </a>
-      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
-        <span></span><span></span>
-      </button>
-    </div>
-    <div class="menu" id="menu">
-      <a href="#work"><span class="tile t-ember"><svg class="ic"><use href="#i-zap"/></svg></span>Work</a>
-      <a href="#projects"><span class="tile t-violet"><svg class="ic"><use href="#i-sparkles"/></svg></span>Projects</a>
-      <a href="#about"><span class="tile t-blue"><svg class="ic"><use href="#i-users"/></svg></span>About</a>
-      <a href="#contact"><span class="tile t-magenta"><svg class="ic"><use href="#i-mail"/></svg></span>Contact</a>
-    </div>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <div class="banner" aria-hidden="true"><canvas></canvas></div>
+
+  <button class="island" type="button" data-state="rest" aria-label="Where you are on the page. Press to go back to the top.">
+    <span data-for="rest"><i class="isl-live"></i>enesnal.com<small data-page></small></span>
+    <span data-for="dot"><svg class="isl-ring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5"/><circle cx="10" cy="10" r="7.5" pathLength="100"/></svg></span>
+    <span data-for="where"><svg class="isl-ring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5"/><circle cx="10" cy="10" r="7.5" pathLength="100"/></svg><b data-where></b><small data-where-sub></small></span>
+    <span data-for="link"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6.6 9.4l2.8-2.8M7.2 4.6l1-1a2.6 2.6 0 0 1 3.7 3.7l-1 1M8.8 11.4l-1 1a2.6 2.6 0 0 1-3.7-3.7l1-1"/></svg><span class="isl-text" data-url></span></span>
+    <span data-for="note"></span>
+  </button>
+
+  <header class="site-header" aria-hidden="true">
+    <div class="header-blur"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
   </header>
 
-  <main class="wrap" id="top">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="hero-main">
-        <p class="hello rise" style="--d:0">
-          <span class="wave" aria-hidden="true">👋</span> Hi, I’m Mustafa Enes Nalbantoglu
+  <main id="main" class="column" tabindex="-1">
+    <div class="identity arrive" style="--arrive-index:0">
+      <a class="identity-link" href="/" aria-label="Enes Nal, home">
+        <span class="avatar"><img src="/assets/me.webp" alt="" width="38" height="38" decoding="sync" fetchpriority="high" draggable="false"></span>
+        <div class="identity-words">
+          <p class="identity-name">Enes Nal</p>
+          <p class="identity-role">Founder &amp; engineer</p>
+        </div>
+      </a>
+      <div class="identity-contacts glide" data-glide>
+        <button class="icon-btn" type="button" data-copy="menesnalbant@gmail.com" aria-label="Copy email address" data-tip="Copy email">
+          <svg class="ic ic-a"><use href="#i-mail"/></svg><svg class="ic ic-b"><use href="#i-check"/></svg>
+        </button>
+        <a class="icon-btn" href="https://github.com/Enes-Nal" target="_blank" rel="noopener" aria-label="GitHub" data-tip="GitHub"><svg class="ic"><use href="#i-github"/></svg></a>
+        <a class="icon-btn" href="https://x.com/enescreates" target="_blank" rel="noopener" aria-label="X" data-tip="@enescreates"><svg class="ic"><use href="#i-x"/></svg></a>
+        <a class="icon-btn" href="https://www.linkedin.com/in/mustafa-enes-nalbantoglu/" target="_blank" rel="noopener" aria-label="LinkedIn" data-tip="LinkedIn"><svg class="ic"><use href="#i-linkedin"/></svg></a>
+      </div>
+    </div>
+
+
+    <div class="sections">
+    <h1 class="sr-only">Enes Nal</h1>
+
+      <!-- About -->
+      <section class="about arrive" style="--arrive-index:1" aria-label="About">
+        <p>
+          Hi, I’m Enes, a software engineer and founder based in
+          <span class="preview place" data-p="arizona"><span class="place-name" tabindex="0">Arizona</span></span>.
         </p>
-        <h1 class="rise" style="--d:1">
-          I build<br>
-          <span class="rotator" aria-live="polite">
-            <span class="word c-ember is-on">AI tools</span>
-            <span class="word c-violet">full-stack apps</span>
-            <span class="word c-magenta">voice agents</span>
-            <span class="word c-green">automations</span>
+        <p>
+          I’m building <span class="preview" data-p="clipkit"><a class="link" href="https://clipkit.net" target="_blank" rel="noopener"><img class="mark inline" src="/assets/marks/clipkit.png" alt="" width="18" height="18">ClipKit</a></span>,
+          a free desktop app that turns livestreams into captioned vertical clips. Watch Twitch and Kick side by side, press one key, and the last 30 seconds becomes a short.
+        </p>
+        <p>
+          I’m also the web developer at <span class="preview" data-p="wellx"><a class="link" href="https://groupwellx.com" target="_blank" rel="noopener"><svg class="mark inline"><use href="#m-wellx"/></svg>Well-X</a></span>,
+          a group of mobility and healthcare businesses. I design, build and run their sites, from
+          <span class="preview" data-p="easydrive"><a class="link" href="https://easydrivemobilityrentals.com" target="_blank" rel="noopener"><img class="mark inline" src="/assets/marks/easydrive.svg" alt="" width="18" height="18">Easy Drive</a></span>’s
+          rental booking to <span class="preview" data-p="wellnova"><a class="link" href="https://www.wellnovamobility.com" target="_blank" rel="noopener"><img class="mark inline" src="/assets/marks/wellnova.png" alt="" width="18" height="18">WellNova</a></span>
+          and <span class="preview" data-p="mcs"><a class="link" href="https://mobilitycareservice.com" target="_blank" rel="noopener"><img class="mark inline" src="/assets/marks/mcs.png" alt="" width="18" height="18">Mobility Care Service</a></span>.
+        </p>
+        <p>
+          Outside of that I study computer science at Arizona State, and spend too much time on
+          <span class="hobby" data-hobby="agents" tabindex="0">coding agents</span>,
+          <span class="hobby" data-hobby="motion" tabindex="0">motion design</span> and
+          <span class="hobby" data-hobby="tiny" tabindex="0">tiny tools</span>.
+        </p>
+      </section>
+
+      <!-- Experience -->
+      <section class="block arrive" style="--arrive-index:2" id="experience" aria-labelledby="experience-heading">
+        <div class="block-head"><h2 id="experience-heading">Experience</h2><span class="hint">Click a role for more</span></div>
+        <ul class="rows glide" data-glide aria-label="Experience">
+          <li class="row xp" data-pp="clipkit">
+            <div class="row-line">
+              <img class="mark" src="/assets/marks/clipkit.png" alt="" width="18" height="18">
+              <a class="row-name" href="https://clipkit.net" target="_blank" rel="noopener">ClipKit</a>
+              <span class="row-meta">Founder</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="row-date">2026 – Now</span>
+              <button class="row-toggle" type="button" aria-expanded="false" aria-label="More about ClipKit"><svg class="row-chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+            </div>
+            <p class="xp-note">A free desktop app that turns livestreams into captioned vertical clips. I build all of it.</p>
+            <div class="xp-more"><div><ul class="bullets">
+              <li>A <em class="hl">multi-stream viewer</em> for Twitch and Kick, side by side and ad-free.</li>
+              <li>One key clips the last 30 seconds, then <em class="hl">word-timed captions</em> and a vertical editor finish the short.</li>
+              <li>AI highlights that read a whole VOD and pin the best moments on its seek bar.</li>
+              <li>Ships for Windows, macOS and Linux.</li>
+            </ul></div></div>
+          </li>
+          <li class="row xp" data-pp="wellx">
+            <div class="row-line">
+              <svg class="mark"><use href="#m-wellx"/></svg>
+              <a class="row-name" href="https://groupwellx.com" target="_blank" rel="noopener">Well-X</a>
+              <span class="row-meta">Web Developer</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="row-date">2024 – Now</span>
+              <button class="row-toggle" type="button" aria-expanded="false" aria-label="More about Well-X"><svg class="row-chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+            </div>
+            <p class="xp-note">Design, build and run the group’s sites and internal tools.</p>
+            <div class="xp-more"><div><ul class="bullets">
+              <li><em class="hl">Online booking</em> for Easy Drive, with partner and driver portals, rental extensions and phone alerts.</li>
+              <li>Moved all five apps off Replit onto <em class="hl">our own servers</em>, with daily backups.</li>
+              <li>An AI support chat that hands off to the team when it should.</li>
+            </ul></div></div>
+          </li>
+          <li class="branch" aria-label="Well-X sites">
+            <ul class="rows sub">
+              <li class="row" data-pp="easydrive">
+                <img class="mark" src="/assets/marks/easydrive.svg" alt="" width="18" height="18">
+                <a class="row-name row-link" href="https://easydrivemobilityrentals.com" target="_blank" rel="noopener">Easy Drive</a>
+                <span class="row-meta">Scooter rentals, delivered</span>
+                <span class="leader" aria-hidden="true"></span>
+                <svg class="row-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </li>
+              <li class="row" data-pp="wellnova">
+                <img class="mark" src="/assets/marks/wellnova.png" alt="" width="18" height="18">
+                <a class="row-name row-link" href="https://www.wellnovamobility.com" target="_blank" rel="noopener">WellNova Mobility</a>
+                <span class="row-meta">Mobility store and showroom</span>
+                <span class="leader" aria-hidden="true"></span>
+                <svg class="row-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </li>
+              <li class="row" data-pp="mcs">
+                <img class="mark" src="/assets/marks/mcs.png" alt="" width="18" height="18">
+                <a class="row-name row-link" href="https://mobilitycareservice.com" target="_blank" rel="noopener">Mobility Care Service</a>
+                <span class="row-meta">Repairs and installs</span>
+                <span class="leader" aria-hidden="true"></span>
+                <svg class="row-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </li>
+              <li class="row" data-pp="hub">
+                <svg class="mark"><use href="#m-wellx"/></svg>
+                <a class="row-name row-link" href="https://groupwellx.com" target="_blank" rel="noopener">Well-X Group</a>
+                <span class="row-meta">Group site and task hub</span>
+                <span class="leader" aria-hidden="true"></span>
+                <svg class="row-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </li>
+            </ul>
+          </li>
+          <li class="row xp" data-pp="wellnova-role">
+            <div class="row-line">
+              <img class="mark" src="/assets/marks/wellnova.png" alt="" width="18" height="18">
+              <a class="row-name" href="https://www.wellnovamobility.com" target="_blank" rel="noopener">WellNova Mobility</a>
+              <span class="row-meta">Software Engineer Intern Lead</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="row-date">2024 – Now</span>
+              <button class="row-toggle" type="button" aria-expanded="false" aria-label="More about WellNova Mobility"><svg class="row-chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+            </div>
+            <p class="xp-note">Voice, automation and speed for the group’s mobility store.</p>
+            <div class="xp-more"><div><ul class="bullets">
+              <li>Shipped an <em class="hl">AI voice agent</em> on Vapi that answers calls, collects details, books appointments and routes inquiries.</li>
+              <li>Built <em class="hl">workflow automation</em> in Make for leads, scheduling and customer messaging.</li>
+              <li>Cut the homepage from 8.6 MB to 1.1 MB and its <em class="hl">load time in half</em>.</li>
+            </ul></div></div>
+          </li>
+          <li class="row xp" data-pp="blacksmith">
+            <div class="row-line">
+              <img class="mark" src="/assets/marks/blacksmith.png" alt="" width="18" height="18">
+              <span class="row-name">Black Smith Trade</span>
+              <span class="row-meta">Information Technician</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="row-date">2022 – 2024</span>
+              <button class="row-toggle" type="button" aria-expanded="false" aria-label="More about Black Smith Trade"><svg class="row-chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+            </div>
+            <p class="xp-note">Software for an online book seller with several warehouses.</p>
+            <div class="xp-more"><div><ul class="bullets">
+              <li>Wrote a <em class="hl">pricing script</em> that priced Amazon book listings from real-time market averages.</li>
+              <li>Built a searchable inventory database across multiple warehouses.</li>
+              <li>Designed a sorting system that sped up shipments to distribution centers.</li>
+            </ul></div></div>
+          </li>
+          <li class="row xp" data-pp="whitetulip">
+            <div class="row-line">
+              <img class="mark" src="/assets/marks/whitetulip.png" alt="" width="18" height="18">
+              <span class="row-name">White Tulip Health</span>
+              <span class="row-meta">Full-Stack Intern</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="row-date">2020</span>
+              <button class="row-toggle" type="button" aria-expanded="false" aria-label="More about White Tulip Health"><svg class="row-chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+            </div>
+            <p class="xp-note">Web work for a health foundation’s webinars.</p>
+            <div class="xp-more"><div><ul class="bullets">
+              <li>Built new pages and content for <em class="hl">health webinars</em>.</li>
+              <li>Audited the whole site and fixed the bugs found.</li>
+            </ul></div></div>
+          </li>
+          <li class="row xp" data-pp="asu">
+            <div class="row-line">
+              <span class="mark glyph" aria-hidden="true"><svg><use href="#i-cap"/></svg></span>
+              <span class="row-name">Arizona State</span>
+              <span class="row-meta">Computer Science</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="row-date">– 2027</span>
+              <span class="row-toggle-space" aria-hidden="true"></span>
+            </div>
+            <p class="xp-note">B.S. in Computer Science, software engineering track. 4.0 GPA.</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Highlights -->
+      <section class="block arrive" style="--arrive-index:3" id="highlights" aria-labelledby="highlights-heading">
+        <div class="block-head"><h2 id="highlights-heading">Highlights</h2></div>
+        <ul class="rows glide" data-glide aria-label="Highlights">
+          <li class="row" data-pp="award">
+            <span class="mark glyph tint" style="--t:oklch(80% .15 85)" aria-hidden="true"><svg><use href="#i-award"/></svg></span>
+            <span class="row-name">Congressional Award Gold Medal</span>
+            <span class="row-meta">~300 of 46,000</span>
+            <span class="leader" aria-hidden="true"></span>
+            <span class="row-date">Gold</span>
+            <span class="row-arrow-space" aria-hidden="true"></span>
+          </li>
+          <li class="row" data-pp="ibm">
+            <span class="mark glyph tint" style="--t:oklch(62% .19 256)" aria-hidden="true"><svg><use href="#i-sparkle"/></svg></span>
+            <a class="row-name row-link" href="https://courses.cognitiveclass.ai/certificates/977bfa9b836d493f8ce954194eec64d2" target="_blank" rel="noopener">Data Analysis with Python</a>
+            <span class="row-meta">IBM</span>
+            <span class="leader" aria-hidden="true"></span>
+            <span class="row-date">Certificate</span>
+            <svg class="row-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </li>
+          <li class="row" data-pp="sema">
+            <span class="mark glyph tint" style="--t:oklch(66% .15 155)" aria-hidden="true"><svg><use href="#i-users"/></svg></span>
+            <span class="row-name">Group Manager</span>
+            <span class="row-meta">Sema Foundation youth council</span>
+            <span class="leader" aria-hidden="true"></span>
+            <span class="row-date">2021 – 2024</span>
+            <span class="row-arrow-space" aria-hidden="true"></span>
+          </li>
+          <li class="row" data-pp="lang">
+            <span class="mark glyph tint" style="--t:oklch(65% .2 340)" aria-hidden="true"><svg><use href="#i-globe"/></svg></span>
+            <span class="row-name">English · Turkish</span>
+            <span class="row-meta">Fluent in both</span>
+            <span class="leader" aria-hidden="true"></span>
+            <span class="row-date">Languages</span>
+            <span class="row-arrow-space" aria-hidden="true"></span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Projects -->
+      <section class="block arrive" style="--arrive-index:4" id="projects" aria-labelledby="projects-heading">
+        <div class="block-head">
+          <h2 id="projects-heading">Projects</h2>
+          <span class="count" aria-label="4 projects">04</span>
+          <div class="seg glide" data-glide role="radiogroup" aria-label="Project layout">
+            <button type="button" role="radio" aria-checked="true" data-view="list">List</button>
+            <button type="button" role="radio" aria-checked="false" data-view="grid">Grid</button>
+          </div>
+        </div>
+        <div class="projects" data-view="list">
+          <ul class="rows glide" data-glide aria-label="Projects">
+            <li class="row" data-pp="clipkit">
+              <img class="mark" src="/assets/marks/clipkit.png" alt="" width="18" height="18">
+              <a class="row-name row-link" href="https://clipkit.net" target="_blank" rel="noopener">ClipKit</a>
+              <span class="row-meta">Clip livestreams into captioned vertical videos.</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="row-date">2026</span>
+              <svg class="row-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </li>
+            <li class="row" data-pp="resume">
+              <span class="mark glyph letter" aria-hidden="true">R</span>
+              <a class="row-name row-link" href="https://resumeai.enesnal.com" target="_blank" rel="noopener">Resume Match</a>
+              <span class="row-meta">Scores a resume against a job, then fixes it.</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="row-date">2026</span>
+              <svg class="row-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </li>
+            <li class="row" data-pp="cozybxd">
+              <svg class="mark"><use href="#m-cozy"/></svg>
+              <a class="row-name row-link" href="https://cozybxd.enesnal.com" target="_blank" rel="noopener">Cozybxd</a>
+              <span class="row-meta">Movie nights for groups, voted and tracked.</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="row-date">2026</span>
+              <svg class="row-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </li>
+            <li class="row" data-pp="filter">
+              <span class="mark glyph" aria-hidden="true"><svg><use href="#i-bot"/></svg></span>
+              <a class="row-name row-link" href="https://github.com/Enes-Nal/Disallowed-Content" target="_blank" rel="noopener">Disallowed Content</a>
+              <span class="row-meta">A Discord bot that keeps chats clean.</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="row-date">2026</span>
+              <svg class="row-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </li>
+          </ul>
+          <ul class="grid" aria-label="Projects">
+            <li class="tile" data-k="clipkit"></li>
+            <li class="tile" data-k="resume"></li>
+            <li class="tile" data-k="cozybxd"></li>
+            <li class="tile" data-k="filter"></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Writing -->
+      <section class="block arrive" style="--arrive-index:5" id="writing" aria-labelledby="writing-heading">
+        <div class="block-head">
+          <h2 id="writing-heading">Writing</h2>
+          <span class="count">02</span>
+          <a class="link quiet head-link" href="/blog">All</a>
+        </div>
+        <ul class="rows glide" data-glide aria-label="Latest writing">
+            <li class="row">
+              <a class="row-name row-link" href="/blog/rebuilding-this-site">Rebuilding this site, layer by layer</a>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="row-date"><time datetime="2026-12-09">Dec 2026</time></span>
+              <svg class="row-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </li>
+            <li class="row">
+              <a class="row-name row-link" href="/blog/site-got-slower-after-replit">Our site got slower when we left Replit. Here’s why.</a>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="row-date"><time datetime="2026-12-08">Dec 2026</time></span>
+              <svg class="row-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </li>
+            <li class="row is-soon">
+              <span class="row-name muted">Building ClipKit in public</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="soon">Soon</span>
+            </li>
+            <li class="row is-soon">
+              <span class="row-name muted">Five apps, one server, no Replit</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="soon">Soon</span>
+            </li>
+        </ul>
+      </section>
+
+      <!-- Experiments -->
+      <section class="block arrive" style="--arrive-index:6" id="experiments" aria-labelledby="experiments-heading">
+        <div class="block-head">
+          <h2 id="experiments-heading">Experiments</h2>
+          <span class="count">06</span>
+          <a class="link quiet head-link" href="/experiments">All</a>
+        </div>
+        <ul class="rows glide" data-glide aria-label="Experiments">
+          <li class="row" data-pp="x-pill">
+            <a class="row-name row-link" href="/experiments#rolling-pill">Rolling pill</a>
+            <span class="row-meta">A slot that rolls through every site, in its colours.</span>
+            <span class="leader" aria-hidden="true"></span>
+            <span class="row-date">Nov 2026</span>
+            <svg class="row-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </li>
+          <li class="row" data-pp="x-hill">
+            <a class="row-name row-link" href="/experiments#seek-hill">Seek hill</a>
+            <span class="row-meta">A VOD’s seek bar drawn as a hill of chat.</span>
+            <span class="leader" aria-hidden="true"></span>
+            <span class="row-date">Nov 2026</span>
+            <svg class="row-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </li>
+          <li class="row" data-pp="x-glyphs">
+            <a class="row-name row-link" href="/experiments#glyphs">Clipping glyphs</a>
+            <span class="row-meta">54 tiny loops that scrub, cut and render.</span>
+            <span class="leader" aria-hidden="true"></span>
+            <span class="row-date">Dec 2026</span>
+            <svg class="row-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </li>
+          <li class="row" data-pp="x-tray">
+            <a class="row-name row-link" href="/experiments#tray">Tray and Render</a>
+            <span class="row-meta">A sunken tray, a raised pick, a button that glows.</span>
+            <span class="leader" aria-hidden="true"></span>
+            <span class="row-date">Nov 2026</span>
+            <svg class="row-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Activity -->
+      <section class="block arrive" style="--arrive-index:7" id="activity" aria-labelledby="activity-heading">
+        <div class="block-head">
+          <h2 id="activity-heading">Activity</h2>
+          <a class="link quiet head-link" href="https://github.com/Enes-Nal" target="_blank" rel="noopener">@Enes-Nal</a>
+        </div>
+        <div class="board" tabindex="0" role="group" aria-label="GitHub contributions. Play snake with the arrow keys."></div>
+        <div class="board-foot">
+          <span class="board-status" aria-live="polite"><b class="board-total">–</b> <span class="board-sub">public contributions this year. Most of my work lives in private repos.</span></span>
+          <span class="board-ctl">
+            <button type="button" class="chip-btn" data-snake="pause">Pause</button>
+            <button type="button" class="chip-btn" data-snake="play">Play a round</button>
           </span>
-        </h1>
-        <p class="lede rise" style="--d:2">CS student at Arizona State and software engineer intern lead at <a class="co" href="https://www.wellnovamobility.com/" target="_blank" rel="noopener">WellNova Mobility</a>. I like shipping small, useful products fast.</p>
-        <div class="cta rise" style="--d:3">
-          <a class="btn btn-dark" href="/resume.pdf" target="_blank" rel="noopener">View resume <svg class="ic"><use href="#i-arrow"/></svg></a>
-          <button class="btn btn-light" type="button" data-copy="menesnalbant@gmail.com">
-            <svg class="ic"><use href="#i-copy"/></svg><span>Copy email</span>
-          </button>
         </div>
-      </div>
-
-      <aside class="card now rise" style="--d:2">
-        <p class="card-kicker"><span class="dot"></span> Right now</p>
-        <ul class="now-list">
-          <li><span class="tile logo"><img src="/logos/wellnova.png" alt="" width="26" height="26"></span><div><b>Intern Lead</b><small><a class="co" href="https://www.wellnovamobility.com/" target="_blank" rel="noopener">WellNova Mobility</a></small></div></li>
-          <li><span class="tile logo"><img src="/logos/asu.svg" alt="" width="30" height="18"></span><div><b>CS @ ASU</b><small>Class of Dec 2027</small></div></li>
-          <li><span class="tile t-blue"><svg class="ic"><use href="#i-pin"/></svg></span><div><b>Gilbert, AZ</b><small>Arizona, USA</small></div></li>
-        </ul>
-      </aside>
-    </section>
-
-    <!-- Stats -->
-    <section class="stats reveal">
-      <div class="stat"><b><span data-count="4" data-dec="1">4.0</span></b><span>GPA at<br>Arizona State</span></div>
-      <div class="stat"><b data-count="2">2</b><span>projects<br>live</span></div>
-      <div class="stat"><b>Top <span data-count="300">300</span></b><span>of 46,000 · Congressional<br>Award Gold Medal</span></div>
-    </section>
-
-    <!-- Experience -->
-    <section class="block reveal" id="work">
-      <div class="block-head">
-        <h2>Experience</h2>
-        <span class="hint">Tap a role for details</span>
-      </div>
-      <div class="card list">
-        <details class="role" open>
-          <summary>
-            <span class="tile logo"><img src="/logos/wellnova.png" alt="" width="26" height="26"></span>
-            <span class="role-main"><b>Software Engineer Intern Lead</b><small>WellNova Mobility · Irvine, CA &amp; Gilbert, AZ</small></span>
-            <span class="date">Aug 2024 — Now</span>
-            <svg class="ic chev"><use href="#i-chev"/></svg>
-          </summary>
-          <div class="role-body"><ul class="bullets">
-            <li>Shipped an <mark class="m-magenta">AI voice agent</mark> on Vapi that answers calls, collects details, books appointments and routes inquiries.</li>
-            <li>Built <mark class="m-ember">workflow automation</mark> in Make for leads, scheduling and customer messaging.</li>
-            <li>Cut page load times across the company site.</li>
-          </ul></div>
-        </details>
-        <details class="role">
-          <summary>
-            <span class="tile t-blue"><svg class="ic"><use href="#i-book"/></svg></span>
-            <span class="role-main"><b>Information Technician</b><small>Black Smith Trade Inc. · Gilbert, AZ</small></span>
-            <span class="date">Jun 2022 — May 2024</span>
-            <svg class="ic chev"><use href="#i-chev"/></svg>
-          </summary>
-          <div class="role-body"><ul class="bullets">
-            <li>Wrote a <mark class="m-blue">pricing script</mark> that priced Amazon book listings from real-time market averages.</li>
-            <li>Built a searchable inventory database across multiple warehouses.</li>
-            <li>Designed a sorting system that sped up shipments to distribution centers.</li>
-          </ul></div>
-        </details>
-        <details class="role">
-          <summary>
-            <span class="tile t-green"><svg class="ic"><use href="#i-heart"/></svg></span>
-            <span class="role-main"><b>Full-Stack Intern</b><small>White Tulip Health Foundation · Remote</small></span>
-            <span class="date">Jun — Sep 2020</span>
-            <svg class="ic chev"><use href="#i-chev"/></svg>
-          </summary>
-          <div class="role-body"><ul class="bullets">
-            <li>Built new pages and content for health webinars.</li>
-            <li>Audited the whole site and fixed the bugs found.</li>
-          </ul></div>
-        </details>
-      </div>
-    </section>
-
-    <!-- Projects -->
-    <section class="block reveal" id="projects">
-      <div class="block-head">
-        <h2>Projects</h2>
-        <span class="badge badge-ember">Live</span>
-      </div>
-      <div class="projects">
-        <article class="card project">
-          <div class="shot shot-rm" aria-hidden="true">
-            <div class="rm-panel">
-              <div class="ring"><span>87</span></div>
-              <ul class="reqs">
-                <li><i class="ok"></i>React <em>met</em></li>
-                <li><i class="mid"></i>System design <em>partial</em></li>
-                <li><i class="no"></i>GraphQL <em>missing</em></li>
-              </ul>
-            </div>
-            <div class="rm-edit"><svg class="ic"><use href="#i-sparkles"/></svg> Rewrote 3 bullets · +12</div>
-          </div>
-          <div class="project-body">
-            <div class="project-title">
-              <span class="tile t-violet"><svg class="ic"><use href="#i-file"/></svg></span>
-              <h3>Resume Match</h3>
-            </div>
-            <p>Scores a resume against a job, cites the evidence, then rewrites the weak lines.</p>
-            <ul class="feats">
-              <li><svg class="ic c-violet"><use href="#i-check"/></svg>Explainable score from weighted requirements</li>
-              <li><svg class="ic c-violet"><use href="#i-check"/></svg>Editor with accept / undo and PDF, DOCX export</li>
-              <li><svg class="ic c-violet"><use href="#i-check"/></svg>Rate-limited server AI proxy, key never in browser</li>
-            </ul>
-            <div class="project-foot">
-              <ul class="tags"><li>React 19</li><li>TypeScript</li><li>Vite</li><li>LLMs</li></ul>
-              <div class="links">
-                <a href="https://github.com/Enes-Nal/Resume-Match" target="_blank" rel="noopener" aria-label="Resume Match on GitHub"><svg class="ic"><use href="#i-github"/></svg></a>
-                <a class="btn btn-dark btn-sm" href="https://resumeai.enesnal.com/" target="_blank" rel="noopener">Open <svg class="ic"><use href="#i-arrow"/></svg></a>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="card project">
-          <div class="shot shot-cz" aria-hidden="true">
-            <div class="posters">
-              <span class="poster p1"></span>
-              <span class="poster p2"></span>
-              <span class="poster p3"><svg class="ic"><use href="#i-film"/></svg></span>
-            </div>
-            <div class="votes">
-              <span class="avatars"><i></i><i></i><i></i><i></i></span>
-              <span class="vote"><svg class="ic"><use href="#i-thumb"/></svg> 4 want to watch</span>
-            </div>
-          </div>
-          <div class="project-body">
-            <div class="project-title">
-              <span class="tile t-ember"><svg class="ic"><use href="#i-film"/></svg></span>
-              <h3>Cozybxd</h3>
-            </div>
-            <p>Group movie nights, tracked. Shared watchlists, attendance and reviews for “what did <em>we</em> watch?”</p>
-            <ul class="feats">
-              <li><svg class="ic c-ember"><use href="#i-check"/></svg>Swipe voting, chat, invites with roles</li>
-              <li><svg class="ic c-ember"><use href="#i-check"/></svg>TMDB + OMDb + YouTube with fuzzy dedupe</li>
-              <li><svg class="ic c-ember"><use href="#i-check"/></svg>Gemini group picks, Google + Discord sign-in</li>
-            </ul>
-            <div class="project-foot">
-              <ul class="tags"><li>Next.js 16</li><li>Supabase</li><li>Postgres</li><li>NextAuth</li></ul>
-              <div class="links">
-                <a href="https://github.com/Enes-Nal/cozybxd" target="_blank" rel="noopener" aria-label="Cozybxd on GitHub"><svg class="ic"><use href="#i-github"/></svg></a>
-                <a class="btn btn-dark btn-sm" href="https://cozybxd.enesnal.com/" target="_blank" rel="noopener">Open <svg class="ic"><use href="#i-arrow"/></svg></a>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- About bento -->
-    <section class="block reveal" id="about">
-      <div class="block-head"><h2>About</h2></div>
-      <div class="bento">
-        <div class="card dark skills">
-          <p class="card-kicker light"><svg class="ic"><use href="#i-code"/></svg> Toolbox</p>
-          <div class="marquee">
-            <div class="track">
-              <span class="chip"><i style="--c:#f7df1e"></i>JavaScript</span>
-              <span class="chip"><i style="--c:#3178c6"></i>TypeScript</span>
-              <span class="chip"><i style="--c:#61dafb"></i>React</span>
-              <span class="chip"><i style="--c:#ffffff"></i>Next.js</span>
-              <span class="chip"><i style="--c:#ff5a00"></i>HTML/CSS</span>
-              <span class="chip"><i style="--c:#ffd43b"></i>Python</span>
-              <span class="chip"><i style="--c:#659ad2"></i>C++</span>
-              <span class="chip"><i style="--c:#a8b9cc"></i>C</span>
-              <span class="chip"><i style="--c:#e70488"></i>Pandas</span>
-              <span class="chip"><i style="--c:#3ecf8e"></i>Supabase</span>
-              <span class="chip"><i style="--c:#fe45e2"></i>LLM APIs</span>
-            </div>
-          </div>
-          <p class="skills-note">Also: data analysis, workflow automation (Make), voice agents (Vapi).</p>
+        <div class="pad" hidden>
+          <button type="button" data-dir="up" aria-label="Up">↑</button>
+          <button type="button" data-dir="left" aria-label="Left">←</button>
+          <button type="button" data-dir="down" aria-label="Down">↓</button>
+          <button type="button" data-dir="right" aria-label="Right">→</button>
         </div>
+      </section>
 
-        <div class="card edu">
-          <span class="tile logo"><img src="/logos/asu.svg" alt="" width="30" height="18"></span>
-          <b>Arizona State University</b>
-          <small>B.S. Computer Science · Software Engineering</small>
-          <div class="edu-meta"><span class="badge badge-ember">GPA 4.0</span><span class="badge">Dec 2027</span></div>
-        </div>
-
-        <ul class="card extras">
-          <li><span class="tile t-yellow"><svg class="ic"><use href="#i-award"/></svg></span><div><b>Congressional Award Gold Medal</b><small>~300 of 46,000 participants</small></div></li>
-          <li><span class="tile t-blue"><svg class="ic"><use href="#i-sparkles"/></svg></span><div><b><a href="https://courses.cognitiveclass.ai/certificates/977bfa9b836d493f8ce954194eec64d2" target="_blank" rel="noopener">Data Analysis with Python ↗</a></b><small>IBM certificate</small></div></li>
-          <li><span class="tile t-green"><svg class="ic"><use href="#i-users"/></svg></span><div><b>Group Manager, Sema Foundation</b><small>Youth council · 2021 — 2024</small></div></li>
-          <li><span class="tile t-magenta"><svg class="ic"><use href="#i-globe"/></svg></span><div><b>English · Turkish</b><small>Fluent in both</small></div></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="card dark contact reveal" id="contact">
-      <div>
-        <h2>Let’s build <span class="grad">something</span>.</h2>
-        <p>Roles, projects, or just a hello.</p>
-      </div>
-      <div class="contact-actions">
-        <a class="btn btn-white" href="mailto:menesnalbant@gmail.com"><svg class="ic"><use href="#i-mail"/></svg>Email me</a>
-        <a class="icon-btn" href="https://github.com/Enes-Nal" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ic"><use href="#i-github"/></svg></a>
-        <a class="icon-btn" href="https://www.linkedin.com/in/mustafa-enes-nalbantoglu/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ic"><use href="#i-linkedin"/></svg></a>
-        <a class="icon-btn" href="https://leetcode.com/u/Enes-Nal/" target="_blank" rel="noopener" aria-label="LeetCode"><svg class="ic"><use href="#i-code"/></svg></a>
-      </div>
-    </section>
-
-    <footer class="footer">
-      <span>© <span id="year">2026</span> Mustafa Enes Nalbantoglu</span>
-      <span>Built by hand · no frameworks</span>
-    </footer>
+    </div>
   </main>
 
-  <div class="toast" role="status" aria-live="polite"></div>
+  <footer class="column site-footer arrive" style="--arrive-index:8">
+    <div class="foot-row">
+      <span>© <span data-year>2026</span> Enes Nal</span>
+      <nav class="foot-links" aria-label="Site">
+        <a class="link quiet" href="/">Home</a>
+        <a class="link quiet" href="/blog">Writing</a>
+        <a class="link quiet" href="/experiments">Experiments</a>
+        <span class="email-group">
+          <a class="link quiet" href="mailto:menesnalbant@gmail.com">Email</a>
+          <button class="mini-copy" type="button" data-copy="menesnalbant@gmail.com" aria-label="Copy email address"><svg class="ic ic-a"><use href="#i-mail"/></svg><svg class="ic ic-b"><use href="#i-check"/></svg></button>
+        </span>
+      </nav>
+    </div>
+    <div class="foot-row foot-meta">
+      <span class="clock" title="Local time in Arizona"><span class="clock-dot" aria-hidden="true"></span><span data-clock>–</span> in Arizona</span>
+      <div class="seg glide theme" data-glide role="radiogroup" aria-label="Look">
+        <button type="button" role="radio" aria-checked="true" data-look="system" aria-label="System look"><svg class="ic"><use href="#i-system"/></svg></button>
+        <button type="button" role="radio" aria-checked="false" data-look="light" aria-label="Light look"><svg class="ic"><use href="#i-sun"/></svg></button>
+        <button type="button" role="radio" aria-checked="false" data-look="dark" aria-label="Dark look"><svg class="ic"><use href="#i-moon"/></svg></button>
+      </div>
+    </div>
+  </footer>
 
-  <script>
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Rotating hero word
-    const words = [...document.querySelectorAll('.rotator .word')];
-    let w = 0;
-    if (!reduce) setInterval(() => {
-      words[w].classList.replace('is-on', 'is-off');
-      const prev = words[w];
-      setTimeout(() => prev.classList.remove('is-off'), 500);
-      w = (w + 1) % words.length;
-      words[w].classList.add('is-on');
-    }, 2200);
+  <div class="pointer-preview" aria-hidden="true">
+    <div class="pp-frame"></div>
+    <div class="pp-caption"></div>
+  </div>
+  <div class="sr-only" role="status" aria-live="polite" data-announce></div>
 
-    // Smooth expand / collapse for experience rows
-    document.querySelectorAll('details.role').forEach(d => {
-      const body = d.querySelector('.role-body');
-      d.querySelector('summary').addEventListener('click', e => {
-        if (reduce || e.target.closest('a')) return;
-        e.preventDefault();
-        if (d.dataset.busy) return;
-        const opening = !d.open;
-        d.dataset.busy = 1;
-        if (opening) d.open = true;
-        const h = body.scrollHeight;
-        d.classList.toggle('closing', !opening);
-        body.animate(
-          [{ height: opening ? '0px' : h + 'px', opacity: opening ? 0 : 1 },
-           { height: opening ? h + 'px' : '0px', opacity: opening ? 1 : 0 }],
-          { duration: 340, easing: 'cubic-bezier(.2,.8,.2,1)' }
-        ).onfinish = () => {
-          if (!opening) d.open = false;
-          d.classList.remove('closing');
-          delete d.dataset.busy;
-        };
-      });
-    });
-
-    // Mobile menu dropdown
-    const menuBtn = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
-    const setMenu = open => {
-      document.body.classList.toggle('menu-open', open);
-      menuBtn.setAttribute('aria-expanded', open);
-      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    };
-    menuBtn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
-    menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
-    addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
-    document.addEventListener('click', e => { if (!e.target.closest('.nav')) setMenu(false); });
-
-    // Seamless skills marquee: duplicate the chips once
-    const track = document.querySelector('.track');
-    track.insertAdjacentHTML('beforeend', track.innerHTML.replaceAll('<span class="chip"', '<span aria-hidden="true" class="chip"'));
-
-    // Scroll reveal + count-up. An invisible copy of the final value reserves
-    // the width, so the changing digits never reflow the text around them.
-    const countUp = el => {
-      const end = +el.dataset.count, dec = +(el.dataset.dec || 0), final = el.textContent;
-      el.classList.add('counting');
-      el.innerHTML = `<span class="count-size" aria-hidden="true">${final}</span><span class="count-val">${(0).toFixed(dec)}</span>`;
-      const val = el.lastChild;
-      let t0, last;
-      const tick = t => {
-        t0 ??= t;
-        const p = Math.min((t - t0) / 1400, 1), e = 1 - Math.pow(1 - p, 4);
-        const txt = (end * e).toFixed(dec);
-        if (txt !== last) val.textContent = last = txt;
-        if (p < 1) requestAnimationFrame(tick);
-        else { el.textContent = final; el.classList.remove('counting'); }
-      };
-      requestAnimationFrame(tick);
-    };
-    const io = new IntersectionObserver(entries => entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      e.target.classList.add('in');
-      if (!reduce) e.target.querySelectorAll('[data-count]').forEach(countUp);
-      io.unobserve(e.target);
-    }), { threshold: .15 });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-    // Scroll progress
-    const bar = document.querySelector('.progress');
-    const onScroll = () => {
-      const max = document.documentElement.scrollHeight - innerHeight;
-      bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-    };
-    addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-    // Cursor spotlight on cards
-    document.querySelectorAll('.card').forEach(c => c.addEventListener('pointermove', e => {
-      const r = c.getBoundingClientRect();
-      c.style.setProperty('--x', `${e.clientX - r.left}px`);
-      c.style.setProperty('--y', `${e.clientY - r.top}px`);
-    }));
-
-    // Copy email
-    const toast = document.querySelector('.toast');
-    document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(b.dataset.copy); toast.textContent = 'Email copied ✓'; }
-      catch { location.href = 'mailto:' + b.dataset.copy; return; }
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 1800);
-    }));
-  </script>
+  <script src="/app.js" defer></script>
 </body>
 </html>

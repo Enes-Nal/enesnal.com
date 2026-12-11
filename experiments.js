@@ -1,0 +1,237 @@
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Run a demo's loop only while it is on screen.
+  function whenVisible(el, start, stop) {
+    new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()), { rootMargin: "60px" }).observe(el);
+  }
+
+  /* ------------------------------------------------------------------
+     Rolling pill: "Paste a [site] link"
+     ------------------------------------------------------------------ */
+  const SITES = [
+    { name: "Twitch", field: "#9146ff", ink: "#fff", glow: "145,70,255", d: "M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z" },
+    { name: "Kick", field: "#53fc18", ink: "#0b0b0c", glow: "83,252,24", d: "M1.333 0h8v5.333H12V2.667h2.667V0h8v8H20v2.667h-2.667v2.666H20V16h2.667v8h-8v-2.667H12v-2.666H9.333V24h-8Z" },
+    { name: "YouTube", field: "#ff0033", ink: "#fff", glow: "255,0,51", d: "M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.016 3.016 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" },
+    { name: "", field: "#f4f4f5", ink: "#0b0b0c", glow: "255,255,255", d: "M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z", label: "X" },
+    { name: "Instagram", field: "radial-gradient(120% 120% at 20% 100%, #ffd600 0%, #ff7a00 22%, #ff0069 48%, #d300c5 72%, #7638fa 100%)", ink: "#fff", glow: "255,0,105", d: "M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.332.014 7.052.072 2.695.272.273 2.69.073 7.052.014 8.332 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.332 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" },
+    { name: "TikTok", field: "#0b0b0c", ink: "#fff", glow: "255,255,255", edge: true, d: "M16.6 5.82c-.94-.85-1.51-2.06-1.56-3.42h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6c0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64c0 3.33 2.76 5.7 5.69 5.7c3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3c-.98.02-1.96-.29-2.74-1.48z" },
+  ];
+  const pillStage = $('[data-demo="pill"]');
+  if (pillStage) {
+    const pill = $(".pill", pillStage), roll = $(".pill-roll", pillStage), wipe = $(".pill-wipe", pillStage);
+    const line = $(".pill-line", pillStage), glow = $(".pill-glow", pillStage), ghost = $(".pill-ghost", pillStage);
+    const item = (s) => `<span class="pill-item" style="color:${s.ink}"><svg viewBox="0 0 24 24"><path fill="currentColor" d="${s.d}"/></svg>${s.name ? `<span>${s.name}</span>` : ""}</span>`;
+    roll.innerHTML = [...SITES, SITES[0]].map(item).join("");
+    const items = $$(".pill-item", roll);
+    let i = 0, timer = 0;
+    const set = (k, instant) => {
+      const s = SITES[k % SITES.length];
+      const w = items[k].getBoundingClientRect().width;
+      pill.style.width = `${w}px`;
+      roll.style.transition = instant ? "none" : "";
+      roll.style.translate = `-50% ${-k * pill.clientHeight}px`;
+      wipe.style.transition = "none";
+      wipe.style.background = s.field;
+      wipe.style.clipPath = "inset(100% 0 0 0)";
+      void wipe.offsetWidth;
+      wipe.style.transition = "";
+      wipe.style.clipPath = "inset(0 0 0 0)";
+      pill.classList.toggle("edge", !!s.edge);
+      glow.style.background = `radial-gradient(55% 75% at 50% 50%, rgba(${s.glow},${s.edge || s.label ? .14 : .3}), transparent 70%)`;
+      ghost.innerHTML = `<svg viewBox="0 0 24 24"><path fill="rgba(${s.glow},.07)" d="${s.d}"/></svg>`;
+      line.classList.remove("punch"); void line.offsetWidth; line.classList.add("punch");
+      setTimeout(() => (pill.style.background = s.field), 360);
+    };
+    const step = () => {
+      i++;
+      set(i);
+      if (i === SITES.length) setTimeout(() => { i = 0; set(0, true); }, 700);
+    };
+    document.fonts.ready.then(() => set(0, true));
+    whenVisible(pillStage, () => { if (!reduce && !timer) timer = setInterval(step, 1500); }, () => { clearInterval(timer); timer = 0; });
+  }
+
+  /* ------------------------------------------------------------------
+     Seek hill
+     ------------------------------------------------------------------ */
+  const hillStage = $('[data-demo="hill"]');
+  if (hillStage) {
+    const svg = $(".hill", hillStage), timeEl = $(".hill-time", hillStage), tip = $(".hill-tip", hillStage);
+    const W = 600, H = 140, N = 150, DUR = 4 * 3600 + 12 * 60 + 33;
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const peaks = [[.12, .55, .02], [.31, .95, .018], [.47, .5, .03], [.63, .8, .014], [.86, .7, .02]];
+    const ys = Array.from({ length: N }, (_, k) => {
+      const x = k / (N - 1);
+      let v = .16 + .1 * Math.sin(x * 19) * Math.sin(x * 7 + 1) + rnd() * .08;
+      for (const [px, ph, pw] of peaks) v += ph * Math.exp(-((x - px) ** 2) / (2 * pw * pw));
+      return Math.min(1, v);
+    });
+    const yAt = (x) => { const f = x * (N - 1), a = Math.floor(f), b = Math.min(N - 1, a + 1); return ys[a] + (ys[b] - ys[a]) * (f - a); };
+    const pt = (k) => [(k / (N - 1)) * W, H - 6 - ys[k] * (H - 26)];
+    let d = `M0 ${H}`;
+    for (let k = 0; k < N; k++) { const [x, y] = pt(k); d += ` L${x.toFixed(1)} ${y.toFixed(1)}`; }
+    d += ` L${W} ${H} Z`;
+    const line = d.replace(/^M0 \d+ L/, "M").replace(/ L600 140 Z$/, "");
+    svg.innerHTML = `
+      <defs>
+        <linearGradient id="hf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity=".02"/></linearGradient>
+        <linearGradient id="hp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8" stop-opacity=".45"/><stop offset="1" stop-color="#38bdf8" stop-opacity=".05"/></linearGradient>
+        <clipPath id="hc"><rect class="hill-clip" x="0" y="0" width="0" height="${H}"/></clipPath>
+      </defs>
+      <path d="${d}" fill="url(#hf)"/>
+      <path d="${line}" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+      <g clip-path="url(#hc)"><path d="${d}" fill="url(#hp)"/><path d="${line}" fill="none" stroke="#7dd3fc" stroke-width="1.6" vector-effect="non-scaling-stroke"/></g>
+      <line class="hill-ghost" x1="0" x2="0" y1="0" y2="${H}" stroke="#fff" stroke-opacity=".25" stroke-dasharray="3 3" vector-effect="non-scaling-stroke" opacity="0"/>
+      <line class="hill-head-line" x1="0" x2="0" y1="0" y2="${H}" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
+    const LABELS = ["Chat erupts", "Big clutch", "Donation reaction", "Rage moment", "Ending speech"];
+    const dots = peaks.map(([px], k) => {
+      const c = document.createElement("span");
+      c.className = "hill-dot";
+      c.style.left = `${px * 100}%`;
+      c.style.top = `${((H - 6 - yAt(px) * (H - 26)) / H) * 100}%`;
+      c.dataset.label = LABELS[k];
+      $(".hill", hillStage).after(c);
+      return c;
+    });
+    const wrap = document.createElement("div");
+    wrap.className = "hill-wrap";
+    svg.before(wrap);
+    wrap.append(svg, ...dots);
+    const clip = $(".hill-clip", svg), head = $(".hill-head-line", svg), ghostL = $(".hill-ghost", svg);
+    const fmt = (s) => { s = Math.round(s); return `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; };
+    let p = 0, hover = null, raf = 0, last = 0;
+    const draw = () => {
+      const show = hover ?? p;
+      clip.setAttribute("width", p * W);
+      head.setAttribute("x1", p * W); head.setAttribute("x2", p * W);
+      ghostL.setAttribute("opacity", hover == null ? 0 : 1);
+      if (hover != null) { ghostL.setAttribute("x1", hover * W); ghostL.setAttribute("x2", hover * W); }
+      timeEl.textContent = fmt(show * DUR);
+      dots.forEach((dt, k) => {
+        const near = Math.abs(peaks[k][0] - show) < .03;
+        dt.classList.toggle("near", near);
+        dt.classList.toggle("passed", peaks[k][0] <= p);
+      });
+      const near = dots.find((dt) => dt.classList.contains("near"));
+      tip.textContent = near ? `${near.dataset.label} · ${fmt(peaks[dots.indexOf(near)][0] * DUR)}` : "Hover to scrub. Cyan dots are AI highlights.";
+    };
+    const tick = (t) => {
+      const dt = last ? (t - last) / 1000 : 0; last = t;
+      if (hover == null) p = (p + dt * .045) % 1;
+      draw();
+      raf = requestAnimationFrame(tick);
+    };
+    const at = (e) => { const r = wrap.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); };
+    wrap.addEventListener("pointermove", (e) => { hover = at(e); if (e.buttons) p = hover; draw(); });
+    wrap.addEventListener("pointerdown", (e) => { p = hover = at(e); draw(); });
+    wrap.addEventListener("pointerleave", () => { hover = null; draw(); });
+    whenVisible(hillStage, () => { if (!raf && !reduce) { last = 0; raf = requestAnimationFrame(tick); } }, () => { cancelAnimationFrame(raf); raf = 0; });
+    draw();
+  }
+
+  /* ------------------------------------------------------------------
+     Tray and Render
+     ------------------------------------------------------------------ */
+  $$('[data-demo="tray"] .tray').forEach((tray) => {
+    const thumb = $(".tray-thumb", tray);
+    const place = (instant) => {
+      const on = $('[aria-checked="true"]', tray);
+      if (instant) thumb.style.transition = "none";
+      thumb.style.width = `${on.offsetWidth}px`;
+      thumb.style.translate = `${on.offsetLeft - 2}px 0`;
+      if (instant) { void thumb.offsetWidth; thumb.style.transition = ""; }
+    };
+    tray.addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      $$("button", tray).forEach((x) => x.setAttribute("aria-checked", String(x === b)));
+      place();
+    });
+    document.fonts.ready.then(() => place(true));
+    addEventListener("resize", () => place(true));
+  });
+  const render = $('[data-demo="tray"] .render');
+  if (render) {
+    const fill = $(".render-fill", render), label = $(".render-label", render);
+    let busy = false;
+    render.addEventListener("click", () => {
+      if (busy) return;
+      busy = true;
+      render.classList.add("busy");
+      const t0 = performance.now(), dur = reduce ? 10 : 2200;
+      const go = (t) => {
+        const k = Math.min(1, (t - t0) / dur);
+        const e = 1 - Math.pow(1 - k, 2);
+        fill.style.width = `${e * 100}%`;
+        label.textContent = `Rendering ${Math.round(e * 100)}%`;
+        if (k < 1) return requestAnimationFrame(go);
+        render.classList.remove("busy");
+        render.classList.add("done");
+        label.textContent = "Saved to Clips";
+        setTimeout(() => { render.classList.remove("done"); fill.style.width = "0%"; label.textContent = "Render"; busy = false; }, 1600);
+      };
+      requestAnimationFrame(go);
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Timeline ruler
+     ------------------------------------------------------------------ */
+  const tlStage = $('[data-demo="ruler"]');
+  if (tlStage) {
+    const tl = $(".tl", tlStage), ruler = $(".tl-ruler", tlStage), headEl = $(".tl-head", tlStage), timeB = $(".tl-time b", tlStage);
+    const END = .7, LEN = 30; // the video ends at 70% of a 30 s view
+    ruler.innerHTML = Array.from({ length: 7 }, (_, k) => `<span style="left:${(k / 6) * 100}%">0:${String(k * 5).padStart(2, "0")}</span>`).join("");
+    const lanes = () => { const r = $(".tl-lane", tl).getBoundingClientRect(), t = tl.getBoundingClientRect(); return [r.left - t.left, r.width]; };
+    let p = 0, drag = false, raf = 0, last = 0;
+    const draw = () => {
+      const [x0, w] = lanes();
+      headEl.style.translate = `${x0 + p * w}px 0`;
+      tl.style.setProperty("--x0", `${x0}px`);
+      const s = p * LEN;
+      timeB.textContent = `${Math.floor(s / 60)}:${(s % 60).toFixed(2).padStart(5, "0")}`;
+      $$(".tl-lane i", tl).forEach((c) => c.classList.toggle("on", p >= +c.style.getPropertyValue("--a") && p <= +c.style.getPropertyValue("--b")));
+    };
+    const tick = (t) => {
+      const dt = last ? (t - last) / 1000 : 0; last = t;
+      if (!drag) { p += dt / LEN; if (p > END) p = 0; }
+      draw();
+      raf = requestAnimationFrame(tick);
+    };
+    const at = (e) => { const [x0, w] = lanes(); const r = tl.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left - x0) / w)); };
+    tl.addEventListener("pointerdown", (e) => { drag = true; tl.setPointerCapture(e.pointerId); p = at(e); draw(); });
+    tl.addEventListener("pointermove", (e) => { if (drag) { p = at(e); draw(); } });
+    tl.addEventListener("pointerup", () => { drag = false; if (p > END) p = END; });
+    whenVisible(tlStage, () => { if (!raf && !reduce) { last = 0; raf = requestAnimationFrame(tick); } }, () => { cancelAnimationFrame(raf); raf = 0; });
+    draw();
+    addEventListener("resize", draw);
+  }
+
+  /* ------------------------------------------------------------------
+     Cut Halo
+     ------------------------------------------------------------------ */
+  const haloStage = $('[data-demo="halo"]');
+  if (haloStage) {
+    const icon = $(".halo-icon", haloStage);
+    let tx = 0, ty = 0, rx = 0, ry = 0, raf = 0;
+    const loop = () => {
+      rx += (tx - rx) * .12; ry += (ty - ry) * .12;
+      icon.style.transform = `perspective(600px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      raf = Math.abs(tx - rx) + Math.abs(ty - ry) > .05 ? requestAnimationFrame(loop) : 0;
+    };
+    haloStage.addEventListener("pointermove", (e) => {
+      const r = icon.getBoundingClientRect();
+      ty = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / 220)) * 18;
+      tx = -Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / 220)) * 18;
+      if (!raf && !reduce) raf = requestAnimationFrame(loop);
+    });
+    haloStage.addEventListener("pointerleave", () => { tx = ty = 0; if (!raf && !reduce) raf = requestAnimationFrame(loop); });
+    const sizes = $(".halo-sizes", haloStage);
+    $$("span", sizes).forEach((s) => (s.innerHTML = icon.innerHTML.replace(/id="hglow"/, "").replace(/filter="url\(#hglow\)"/, "")));
+  }
+})();

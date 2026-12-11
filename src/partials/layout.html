@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-home="{{home}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101012">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <link rel="canonical" href="{{canonical}}">
+  <meta property="og:type" content="{{ogType}}">
+  <meta property="og:site_name" content="Enes Nal">
+  <meta property="og:title" content="{{ogTitle}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{canonical}}">
+  <meta property="og:image" content="https://enesnal.com/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@enescreates">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="alternate" type="application/json" title="Writing" href="/assets/posts.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    // Set the saved look before first paint, so there is no flash.
+    try { const t = localStorage.getItem("look"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}
+  </script>
+</head>
+<body class="{{bodyClass}}">
+  <!-- Built by scripts/build.mjs from src/. Edit there, then run: node scripts/build.mjs -->
+  {{> sprite}}
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <div class="banner" aria-hidden="true"><canvas></canvas></div>
+
+  <button class="island" type="button" data-state="rest" aria-label="Where you are on the page. Press to go back to the top.">
+    <span data-for="rest"><i class="isl-live"></i>enesnal.com<small data-page></small></span>
+    <span data-for="dot"><svg class="isl-ring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5"/><circle cx="10" cy="10" r="7.5" pathLength="100"/></svg></span>
+    <span data-for="where"><svg class="isl-ring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5"/><circle cx="10" cy="10" r="7.5" pathLength="100"/></svg><b data-where></b><small data-where-sub></small></span>
+    <span data-for="link"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6.6 9.4l2.8-2.8M7.2 4.6l1-1a2.6 2.6 0 0 1 3.7 3.7l-1 1M8.8 11.4l-1 1a2.6 2.6 0 0 1-3.7-3.7l1-1"/></svg><span class="isl-text" data-url></span></span>
+    <span data-for="note"></span>
+  </button>
+
+  <header class="site-header" aria-hidden="true">
+    <div class="header-blur"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+  </header>
+
+  <main id="main" class="column" tabindex="-1">
+    {{> identity}}
+
+    <div class="sections">
+    {{body}}
+    </div>
+  </main>
+
+  {{> footer}}
+
+  <div class="pointer-preview" aria-hidden="true">
+    <div class="pp-frame"></div>
+    <div class="pp-caption"></div>
+  </div>
+  <div class="sr-only" role="status" aria-live="polite" data-announce></div>
+
+  {{scripts}}
+</body>
+</html>

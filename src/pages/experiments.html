@@ -1,0 +1,113 @@
+<!-- {"path":"/experiments","title":"Experiments","description":"Small UI studies by Enes Nal, most of them from building ClipKit.","scripts":["/app.js","/experiments.js"],"bodyClass":"page-experiments"} -->
+<section class="page-head arrive" style="--arrive-index:1">
+      <h1>Experiments</h1>
+      <p>Small UI studies, most of them pulled out of building ClipKit. They’re all live, so poke at them.</p>
+    </section>
+
+    <div class="exps">
+      <article class="exp arrive" style="--arrive-index:2" id="rolling-pill">
+        <div class="exp-stage dark" data-demo="pill">
+          <div class="pill-glow" aria-hidden="true"></div>
+          <div class="pill-ghost" aria-hidden="true"></div>
+          <p class="pill-line" aria-label="Paste a link from Twitch, Kick, YouTube, X, Instagram or TikTok">
+            <span aria-hidden="true">Paste a</span>
+            <span class="pill" aria-hidden="true"><span class="pill-wipe"></span><span class="pill-roll"></span></span>
+            <span aria-hidden="true">link</span>
+          </p>
+        </div>
+        <div class="exp-meta">
+          <div class="exp-title"><h2>Rolling pill</h2><span class="exp-date">Nov 2026</span></div>
+          <p>From ClipKit’s paste-a-link film. The slot rolls through every site ClipKit takes. Its fill wipes up in each brand’s colour, and its width springs to fit the name.</p>
+          <div class="chips"><span>ClipKit</span><span>Spring</span><span>Clip-path</span></div>
+        </div>
+      </article>
+
+      <article class="exp arrive" style="--arrive-index:3" id="seek-hill">
+        <div class="exp-stage dark" data-demo="hill">
+          <div class="hill-head"><span><b>xQc</b> · VOD · 4:12:33</span><span class="hill-time">0:00:00</span></div>
+          <svg class="hill" viewBox="0 0 600 140" preserveAspectRatio="none" aria-label="Seek bar shaped by chat activity"></svg>
+          <div class="hill-foot"><span class="hill-tip">Hover to scrub. Cyan dots are AI highlights.</span><span class="hill-count">5 highlights</span></div>
+        </div>
+        <div class="exp-meta">
+          <div class="exp-title"><h2>Seek hill</h2><span class="exp-date">Nov 2026</span></div>
+          <p>A VOD’s seek bar drawn as a hill of chat activity, with the AI’s highlights sitting on the peaks. You can see where a stream got loud before you watch a second of it.</p>
+          <div class="chips"><span>ClipKit</span><span>SVG</span><span>Scrubbing</span></div>
+        </div>
+      </article>
+
+      <article class="exp arrive" style="--arrive-index:4" id="glyphs">
+        <div class="exp-stage glyphs">
+          <iframe src="/demos/clipkit-glyphs" title="Clipping glyphs" loading="lazy"></iframe>
+        </div>
+        <div class="exp-meta">
+          <div class="exp-title"><h2>Clipping glyphs</h2><span class="exp-date">Dec 2026</span></div>
+          <p>54 looping glyphs about clipping, all on one canvas. A playhead scrubs the grid, capture brackets close on a 9:16 cut, and a render pulse ripples out. Every glyph’s loop divides ten seconds, so it never seams.</p>
+          <div class="chips"><span>ClipKit</span><span>Canvas</span><span>Loop</span></div>
+        </div>
+      </article>
+
+      <article class="exp arrive" style="--arrive-index:5" id="tray">
+        <div class="exp-stage dark flint" data-demo="tray">
+          <div class="tray" role="radiogroup" aria-label="Screens">
+            <span class="tray-thumb" aria-hidden="true"></span>
+            <button type="button" role="radio" aria-checked="true">Viewer</button>
+            <button type="button" role="radio" aria-checked="false">Clips</button>
+            <button type="button" role="radio" aria-checked="false">Editor</button>
+          </div>
+          <div class="tray-row">
+            <div class="tray small" role="radiogroup" aria-label="Aspect">
+              <span class="tray-thumb" aria-hidden="true"></span>
+              <button type="button" role="radio" aria-checked="true">9:16</button>
+              <button type="button" role="radio" aria-checked="false">1:1</button>
+              <button type="button" role="radio" aria-checked="false">16:9</button>
+            </div>
+            <button class="render" type="button"><span class="render-fill" aria-hidden="true"></span><span class="render-label">Render</span></button>
+          </div>
+        </div>
+        <div class="exp-meta">
+          <div class="exp-title"><h2>Tray and Render</h2><span class="exp-date">Nov 2026</span></div>
+          <p>From ClipKit’s new dark theme. The options sit in a sunken tray and the picked one is raised out of it. Render keeps its ring, lit top edge and glow. Press it.</p>
+          <div class="chips"><span>ClipKit</span><span>Controls</span></div>
+        </div>
+      </article>
+
+      <article class="exp arrive" style="--arrive-index:6" id="timeline">
+        <div class="exp-stage dark flint" data-demo="ruler">
+          <div class="tl">
+            <div class="tl-ruler" aria-hidden="true"></div>
+            <div class="tl-tracks">
+              <div class="tl-track" style="--c:#38bdf8"><span class="tl-icon">Video</span><div class="tl-lane"><i style="--a:0;--b:.34"></i><i style="--a:.36;--b:.7"></i></div></div>
+              <div class="tl-track" style="--c:#f5b44a"><span class="tl-icon">Captions</span><div class="tl-lane"><i style="--a:.02;--b:.16"></i><i style="--a:.18;--b:.31"></i><i style="--a:.37;--b:.52"></i><i style="--a:.54;--b:.69"></i></div></div>
+              <div class="tl-track" style="--c:#4ade80"><span class="tl-icon">Facecam</span><div class="tl-lane"><i style="--a:0;--b:.7"></i></div></div>
+            </div>
+            <div class="tl-end" aria-hidden="true"></div>
+            <div class="tl-head" aria-hidden="true"><span></span></div>
+          </div>
+          <div class="tl-time"><b>0:00.00</b> / 0:21.00</div>
+        </div>
+        <div class="exp-meta">
+          <div class="exp-title"><h2>Timeline ruler</h2><span class="exp-date">Nov 2026</span></div>
+          <p>The editor’s timeline: a dotted ruler, clips with even coloured outlines, a white playhead and hatching past the video’s end. Drag anywhere to scrub.</p>
+          <div class="chips"><span>ClipKit</span><span>Editor</span><span>Drag</span></div>
+        </div>
+      </article>
+
+      <article class="exp arrive" style="--arrive-index:7" id="halo">
+        <div class="exp-stage ivory" data-demo="halo">
+          <div class="halo-icon" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><defs><filter id="hglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4"/></filter></defs>
+              <g class="halo-ring">
+                <ellipse class="halo-shadow" cx="60" cy="60" rx="36" ry="13" filter="url(#hglow)"/>
+                <ellipse class="halo-band" cx="60" cy="60" rx="36" ry="13" pathLength="100"/>
+              </g>
+            </svg>
+          </div>
+          <div class="halo-sizes" aria-hidden="true"><span class="s64"></span><span class="s32"></span><span class="s16"></span></div>
+        </div>
+        <div class="exp-meta">
+          <div class="exp-title"><h2>Cut Halo</h2><span class="exp-date">Dec 2026</span></div>
+          <p>An app icon study: a tilted ivory halo with a diagonal break, on cobalt. Move your pointer over it and the ring tilts toward you, while the break drifts around the band.</p>
+          <div class="chips"><span>Icon</span><span>SVG</span><span>3D tilt</span></div>
+        </div>
+      </article>
+    </div>

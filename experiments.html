@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en" data-home="false">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101012">
+  <title>Experiments · Enes Nal</title>
+  <meta name="description" content="Small UI studies by Enes Nal, most of them from building ClipKit.">
+  <link rel="canonical" href="https://enesnal.com/experiments">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Enes Nal">
+  <meta property="og:title" content="Experiments">
+  <meta property="og:description" content="Small UI studies by Enes Nal, most of them from building ClipKit.">
+  <meta property="og:url" content="https://enesnal.com/experiments">
+  <meta property="og:image" content="https://enesnal.com/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@enescreates">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="alternate" type="application/json" title="Writing" href="/assets/posts.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    // Set the saved look before first paint, so there is no flash.
+    try { const t = localStorage.getItem("look"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}
+  </script>
+</head>
+<body class="page-experiments">
+  <!-- Built by scripts/build.mjs from src/. Edit there, then run: node scripts/build.mjs -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78L17.75 3Zm-1.08 16.18h1.7L7.4 4.73H5.58l11.1 14.45Z"/></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.04a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="3"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></g></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></symbol>
+      <symbol id="i-system" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2.5"/><path d="M8 21h8M12 17v4"/></g></symbol>
+      <symbol id="i-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3.3 2.7 8.7 2.7 12 0v-5M22 10v6"/></g></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+      <symbol id="i-bot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="12" x="4" y="8" rx="3"/><path d="M12 8V4M9 13v1M15 13v1M2 14h2M20 14h2"/></g></symbol>
+      <symbol id="m-wellx" viewBox="0 0 64 64"><rect width="64" height="64" fill="#1f7a4d"/><path d="M22 22l20 20M42 22 22 42" stroke="#f6e7bf" stroke-width="7" stroke-linecap="round"/></symbol>
+      <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+      <symbol id="i-award" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></g></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></g></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></g></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+      <symbol id="i-flask" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6M10 3v6.5L4.6 18.4A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.4-2.6L14 9.5V3M7.5 15h9"/></symbol>
+      <symbol id="m-cozy" viewBox="0 0 64 64"><defs><linearGradient id="cz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb648"/><stop offset="1" stop-color="#ff6a2b"/></linearGradient></defs><rect width="64" height="64" fill="#17120f"/><path d="M41 23.5a11 11 0 1 0 0 17" fill="none" stroke="url(#cz)" stroke-width="7" stroke-linecap="round"/><circle cx="44.5" cy="32" r="3.6" fill="url(#cz)"/></symbol>
+    </defs>
+  </svg>
+
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <div class="banner" aria-hidden="true"><canvas></canvas></div>
+
+  <button class="island" type="button" data-state="rest" aria-label="Where you are on the page. Press to go back to the top.">
+    <span data-for="rest"><i class="isl-live"></i>enesnal.com<small data-page></small></span>
+    <span data-for="dot"><svg class="isl-ring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5"/><circle cx="10" cy="10" r="7.5" pathLength="100"/></svg></span>
+    <span data-for="where"><svg class="isl-ring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5"/><circle cx="10" cy="10" r="7.5" pathLength="100"/></svg><b data-where></b><small data-where-sub></small></span>
+    <span data-for="link"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6.6 9.4l2.8-2.8M7.2 4.6l1-1a2.6 2.6 0 0 1 3.7 3.7l-1 1M8.8 11.4l-1 1a2.6 2.6 0 0 1-3.7-3.7l1-1"/></svg><span class="isl-text" data-url></span></span>
+    <span data-for="note"></span>
+  </button>
+
+  <header class="site-header" aria-hidden="true">
+    <div class="header-blur"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+  </header>
+
+  <main id="main" class="column" tabindex="-1">
+    <div class="identity arrive" style="--arrive-index:0">
+      <a class="identity-link" href="/" aria-label="Enes Nal, home">
+        <span class="avatar"><img src="/assets/me.webp" alt="" width="38" height="38" decoding="sync" fetchpriority="high" draggable="false"></span>
+        <div class="identity-words">
+          <p class="identity-name">Enes Nal</p>
+          <p class="identity-role">Founder &amp; engineer</p>
+        </div>
+      </a>
+      <div class="identity-contacts glide" data-glide>
+        <button class="icon-btn" type="button" data-copy="menesnalbant@gmail.com" aria-label="Copy email address" data-tip="Copy email">
+          <svg class="ic ic-a"><use href="#i-mail"/></svg><svg class="ic ic-b"><use href="#i-check"/></svg>
+        </button>
+        <a class="icon-btn" href="https://github.com/Enes-Nal" target="_blank" rel="noopener" aria-label="GitHub" data-tip="GitHub"><svg class="ic"><use href="#i-github"/></svg></a>
+        <a class="icon-btn" href="https://x.com/enescreates" target="_blank" rel="noopener" aria-label="X" data-tip="@enescreates"><svg class="ic"><use href="#i-x"/></svg></a>
+        <a class="icon-btn" href="https://www.linkedin.com/in/mustafa-enes-nalbantoglu/" target="_blank" rel="noopener" aria-label="LinkedIn" data-tip="LinkedIn"><svg class="ic"><use href="#i-linkedin"/></svg></a>
+      </div>
+    </div>
+
+
+    <div class="sections">
+    <section class="page-head arrive" style="--arrive-index:1">
+      <h1>Experiments</h1>
+      <p>Small UI studies, most of them pulled out of building ClipKit. They’re all live, so poke at them.</p>
+    </section>
+
+    <div class="exps">
+      <article class="exp arrive" style="--arrive-index:2" id="rolling-pill">
+        <div class="exp-stage dark" data-demo="pill">
+          <div class="pill-glow" aria-hidden="true"></div>
+          <div class="pill-ghost" aria-hidden="true"></div>
+          <p class="pill-line" aria-label="Paste a link from Twitch, Kick, YouTube, X, Instagram or TikTok">
+            <span aria-hidden="true">Paste a</span>
+            <span class="pill" aria-hidden="true"><span class="pill-wipe"></span><span class="pill-roll"></span></span>
+            <span aria-hidden="true">link</span>
+          </p>
+        </div>
+        <div class="exp-meta">
+          <div class="exp-title"><h2>Rolling pill</h2><span class="exp-date">Nov 2026</span></div>
+          <p>From ClipKit’s paste-a-link film. The slot rolls through every site ClipKit takes. Its fill wipes up in each brand’s colour, and its width springs to fit the name.</p>
+          <div class="chips"><span>ClipKit</span><span>Spring</span><span>Clip-path</span></div>
+        </div>
+      </article>
+
+      <article class="exp arrive" style="--arrive-index:3" id="seek-hill">
+        <div class="exp-stage dark" data-demo="hill">
+          <div class="hill-head"><span><b>xQc</b> · VOD · 4:12:33</span><span class="hill-time">0:00:00</span></div>
+          <svg class="hill" viewBox="0 0 600 140" preserveAspectRatio="none" aria-label="Seek bar shaped by chat activity"></svg>
+          <div class="hill-foot"><span class="hill-tip">Hover to scrub. Cyan dots are AI highlights.</span><span class="hill-count">5 highlights</span></div>
+        </div>
+        <div class="exp-meta">
+          <div class="exp-title"><h2>Seek hill</h2><span class="exp-date">Nov 2026</span></div>
+          <p>A VOD’s seek bar drawn as a hill of chat activity, with the AI’s highlights sitting on the peaks. You can see where a stream got loud before you watch a second of it.</p>
+          <div class="chips"><span>ClipKit</span><span>SVG</span><span>Scrubbing</span></div>
+        </div>
+      </article>
+
+      <article class="exp arrive" style="--arrive-index:4" id="glyphs">
+        <div class="exp-stage glyphs">
+          <iframe src="/demos/clipkit-glyphs" title="Clipping glyphs" loading="lazy"></iframe>
+        </div>
+        <div class="exp-meta">
+          <div class="exp-title"><h2>Clipping glyphs</h2><span class="exp-date">Dec 2026</span></div>
+          <p>54 looping glyphs about clipping, all on one canvas. A playhead scrubs the grid, capture brackets close on a 9:16 cut, and a render pulse ripples out. Every glyph’s loop divides ten seconds, so it never seams.</p>
+          <div class="chips"><span>ClipKit</span><span>Canvas</span><span>Loop</span></div>
+        </div>
+      </article>
+
+      <article class="exp arrive" style="--arrive-index:5" id="tray">
+        <div class="exp-stage dark flint" data-demo="tray">
+          <div class="tray" role="radiogroup" aria-label="Screens">
+            <span class="tray-thumb" aria-hidden="true"></span>
+            <button type="button" role="radio" aria-checked="true">Viewer</button>
+            <button type="button" role="radio" aria-checked="false">Clips</button>
+            <button type="button" role="radio" aria-checked="false">Editor</button>
+          </div>
+          <div class="tray-row">
+            <div class="tray small" role="radiogroup" aria-label="Aspect">
+              <span class="tray-thumb" aria-hidden="true"></span>
+              <button type="button" role="radio" aria-checked="true">9:16</button>
+              <button type="button" role="radio" aria-checked="false">1:1</button>
+              <button type="button" role="radio" aria-checked="false">16:9</button>
+            </div>
+            <button class="render" type="button"><span class="render-fill" aria-hidden="true"></span><span class="render-label">Render</span></button>
+          </div>
+        </div>
+        <div class="exp-meta">
+          <div class="exp-title"><h2>Tray and Render</h2><span class="exp-date">Nov 2026</span></div>
+          <p>From ClipKit’s new dark theme. The options sit in a sunken tray and the picked one is raised out of it. Render keeps its ring, lit top edge and glow. Press it.</p>
+          <div class="chips"><span>ClipKit</span><span>Controls</span></div>
+        </div>
+      </article>
+
+      <article class="exp arrive" style="--arrive-index:6" id="timeline">
+        <div class="exp-stage dark flint" data-demo="ruler">
+          <div class="tl">
+            <div class="tl-ruler" aria-hidden="true"></div>
+            <div class="tl-tracks">
+              <div class="tl-track" style="--c:#38bdf8"><span class="tl-icon">Video</span><div class="tl-lane"><i style="--a:0;--b:.34"></i><i style="--a:.36;--b:.7"></i></div></div>
+              <div class="tl-track" style="--c:#f5b44a"><span class="tl-icon">Captions</span><div class="tl-lane"><i style="--a:.02;--b:.16"></i><i style="--a:.18;--b:.31"></i><i style="--a:.37;--b:.52"></i><i style="--a:.54;--b:.69"></i></div></div>
+              <div class="tl-track" style="--c:#4ade80"><span class="tl-icon">Facecam</span><div class="tl-lane"><i style="--a:0;--b:.7"></i></div></div>
+            </div>
+            <div class="tl-end" aria-hidden="true"></div>
+            <div class="tl-head" aria-hidden="true"><span></span></div>
+          </div>
+          <div class="tl-time"><b>0:00.00</b> / 0:21.00</div>
+        </div>
+        <div class="exp-meta">
+          <div class="exp-title"><h2>Timeline ruler</h2><span class="exp-date">Nov 2026</span></div>
+          <p>The editor’s timeline: a dotted ruler, clips with even coloured outlines, a white playhead and hatching past the video’s end. Drag anywhere to scrub.</p>
+          <div class="chips"><span>ClipKit</span><span>Editor</span><span>Drag</span></div>
+        </div>
+      </article>
+
+      <article class="exp arrive" style="--arrive-index:7" id="halo">
+        <div class="exp-stage ivory" data-demo="halo">
+          <div class="halo-icon" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><defs><filter id="hglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4"/></filter></defs>
+              <g class="halo-ring">
+                <ellipse class="halo-shadow" cx="60" cy="60" rx="36" ry="13" filter="url(#hglow)"/>
+                <ellipse class="halo-band" cx="60" cy="60" rx="36" ry="13" pathLength="100"/>
+              </g>
+            </svg>
+          </div>
+          <div class="halo-sizes" aria-hidden="true"><span class="s64"></span><span class="s32"></span><span class="s16"></span></div>
+        </div>
+        <div class="exp-meta">
+          <div class="exp-title"><h2>Cut Halo</h2><span class="exp-date">Dec 2026</span></div>
+          <p>An app icon study: a tilted ivory halo with a diagonal break, on cobalt. Move your pointer over it and the ring tilts toward you, while the break drifts around the band.</p>
+          <div class="chips"><span>Icon</span><span>SVG</span><span>3D tilt</span></div>
+        </div>
+      </article>
+    </div>
+
+    </div>
+  </main>
+
+  <footer class="column site-footer arrive" style="--arrive-index:8">
+    <div class="foot-row">
+      <span>© <span data-year>2026</span> Enes Nal</span>
+      <nav class="foot-links" aria-label="Site">
+        <a class="link quiet" href="/">Home</a>
+        <a class="link quiet" href="/blog">Writing</a>
+        <a class="link quiet" href="/experiments">Experiments</a>
+        <span class="email-group">
+          <a class="link quiet" href="mailto:menesnalbant@gmail.com">Email</a>
+          <button class="mini-copy" type="button" data-copy="menesnalbant@gmail.com" aria-label="Copy email address"><svg class="ic ic-a"><use href="#i-mail"/></svg><svg class="ic ic-b"><use href="#i-check"/></svg></button>
+        </span>
+      </nav>
+    </div>
+    <div class="foot-row foot-meta">
+      <span class="clock" title="Local time in Arizona"><span class="clock-dot" aria-hidden="true"></span><span data-clock>–</span> in Arizona</span>
+      <div class="seg glide theme" data-glide role="radiogroup" aria-label="Look">
+        <button type="button" role="radio" aria-checked="true" data-look="system" aria-label="System look"><svg class="ic"><use href="#i-system"/></svg></button>
+        <button type="button" role="radio" aria-checked="false" data-look="light" aria-label="Light look"><svg class="ic"><use href="#i-sun"/></svg></button>
+        <button type="button" role="radio" aria-checked="false" data-look="dark" aria-label="Dark look"><svg class="ic"><use href="#i-moon"/></svg></button>
+      </div>
+    </div>
+  </footer>
+
+
+  <div class="pointer-preview" aria-hidden="true">
+    <div class="pp-frame"></div>
+    <div class="pp-caption"></div>
+  </div>
+  <div class="sr-only" role="status" aria-live="polite" data-announce></div>
+
+  <script src="/app.js" defer></script>
+  <script src="/experiments.js" defer></script>
+</body>
+</html>
