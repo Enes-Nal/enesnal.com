@@ -8,6 +8,8 @@ Personal site of Enes Nal. Plain HTML, CSS and JavaScript with a tiny zero-depen
   - `src/blog/*.md`: posts with `title`, `date`, `summary` frontmatter (`status: soon` lists it as coming soon, `status: draft` hides it)
 - `scripts/build.mjs`: turns `src/` into `index.html`, `experiments.html`, `blog/*.html` and `assets/posts.json`
 - `styles.css`, `app.js`, `experiments.js`: styles and behaviour
+- `banner.js`: the dotted banner, drawn in a Web Worker so it never slows the page
+- `assets/fonts/`: Geist and Geist Mono, served from the site
 - `demos/`: standalone demo pages embedded by the experiments page
 - `api/activity.js`: Vercel function that serves the public GitHub contribution calendar (cached 6 h at the edge)
 - `api/tweet.js`: Vercel function that returns the latest post from @enescreates if it is under an hour old, for the status island (cached 5 min at the edge). Needs `X_BEARER_TOKEN` set in Vercel → Project → Settings → Environment Variables; without it the island simply never shows a post. `X_USER_ID` is optional.
@@ -23,4 +25,4 @@ node scripts/serve.mjs   # clean URLs like Vercel, on :4321
 TWEET_DEMO=1 node scripts/serve.mjs   # same, with a sample post in the island
 ```
 
-The generated files are committed, so Vercel serves them as they are. Run the build before you commit.
+The generated files are committed, so Vercel serves them as they are. Run the build before you commit: it also stamps pages with a hash of the CSS and scripts (`/app.js?v=…`), which lets `vercel.json` cache those files for a year. Pages are prerendered when a link to them is hovered (speculation rules in the layout).
