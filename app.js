@@ -22,6 +22,18 @@
       note: "A free desktop app for stream clippers. Watch Twitch and Kick side by side, clip the last 30 seconds in one press, get captioned vertical videos.",
       chips: ["Free", "Twitch + Kick", "Windows · macOS · Linux"],
     },
+    clipperland: {
+      name: "Clipperland", url: "https://clipper.land", domain: "clipper.land",
+      mark: "/assets/marks/clipperland.svg", img: "clipperland",
+      note: "ClipKit’s free library for clippers: sound effects, meme overlays, gameplay backgrounds and caption styles. No watermark, and it’s built into the app.",
+      chips: ["Free", "Built into ClipKit", "Next.js"],
+    },
+    prefr: {
+      name: "Prefr", url: "https://prefr.dev", domain: "prefr.dev",
+      mark: "/assets/marks/prefr.svg", img: "prefr",
+      note: "15,000+ hand-picked UI references, searchable like you talk: by component, colour, mood or maker. Your AI can search it too, over MCP.",
+      chips: ["15k+ references", "MCP server", "Self-hosted"],
+    },
     wellx: {
       name: "Well-X", url: "https://groupwellx.com", domain: "groupwellx.com",
       markSvg: "m-wellx", slides: ["taskflow", "easydrive", "wellnova", "mcs"],
