@@ -1,0 +1,10 @@
+.git
+.vercel
+.claude
+.env*
+.DS_Store
+node_modules
+src
+scripts
+DESIGN.md
+README.md

@@ -1,6 +1,6 @@
 # enesnal.com
 
-Personal site of Enes Nal. Plain HTML, CSS and JavaScript with a tiny zero-dependency build step. Deployed on Vercel.
+Personal site of Enes Nal. Plain HTML, CSS and JavaScript with a tiny zero-dependency build step. Hosted on the Hetzner server through Coolify (app `enesnal`): `Dockerfile` runs `server.mjs`, a zero-dependency Node server that does clean URLs, the cache headers and the `api/` functions. The server checks `main` every minute and redeploys when it changes.
 
 - `src/`: the source. Edit here, never the generated HTML.
   - `src/partials/`: layout, icon sprite, identity header, footer
@@ -11,8 +11,9 @@ Personal site of Enes Nal. Plain HTML, CSS and JavaScript with a tiny zero-depen
 - `banner.js`: the dotted banner, drawn in a Web Worker so it never slows the page
 - `assets/fonts/`: Geist and Geist Mono, served from the site
 - `demos/`: standalone demo pages embedded by the experiments page
-- `api/activity.js`: Vercel function that serves the public GitHub contribution calendar (cached 6 h at the edge)
-- `api/tweet.js`: Vercel function that returns the latest post from @enescreates if it is under an hour old, for the status island (cached 5 min at the edge). Needs `X_BEARER_TOKEN` set in Vercel → Project → Settings → Environment Variables; without it the island simply never shows a post. `X_USER_ID` is optional.
+- `server.mjs`: the production server (clean URLs like Vercel's `cleanUrls`, cache headers, brotli/gzip, `/api/*` with an in-memory cache standing in for Vercel's edge cache)
+- `api/activity.js`: function that serves the public GitHub contribution calendar (cached 6 h at the edge)
+- `api/tweet.js`: function that returns the latest post from @enescreates if it is under an hour old, for the status island (cached 5 min at the edge). Needs `X_BEARER_TOKEN` set in Coolify → enesnal → Environment Variables; without it the island simply never shows a post. `X_USER_ID` is optional.
 - `assets/activity.json`: fallback snapshot, refresh with `node scripts/activity-snapshot.cjs`
 - `assets/previews/`: 960×480 screenshots used by the hover cards
 - `DESIGN.md`: the design system
@@ -25,4 +26,4 @@ node scripts/serve.mjs   # clean URLs like Vercel, on :4321
 TWEET_DEMO=1 node scripts/serve.mjs   # same, with a sample post in the island
 ```
 
-The generated files are committed, so Vercel serves them as they are. Run the build before you commit: it also stamps pages with a hash of the CSS and scripts (`/app.js?v=…`), which lets `vercel.json` cache those files for a year. Pages are prerendered when a link to them is hovered (speculation rules in the layout).
+The generated files are committed and served as they are. Run the build before you commit: it also stamps pages with a hash of the CSS and scripts (`/app.js?v=…`), which lets the server cache those files for a year (`vercel.json` keeps the same rules for the old Vercel project). Pages are prerendered when a link to them is hovered (speculation rules in the layout).
