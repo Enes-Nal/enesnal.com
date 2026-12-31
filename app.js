@@ -77,7 +77,7 @@
     },
     blacksmith: {
       name: "Black Smith Trade", domain: "Software Developer", mark: "/assets/marks/blacksmith.webp", gen: "logo", tint: "oklch(55% .14 260)",
-      note: "The app that runs the family’s Amazon business. Before that, pricing scripts and an inventory database.",
+      note: "The app that runs an Amazon seller. Before that, pricing scripts and an inventory database.",
     },
     whitetulip: {
       name: "White Tulip Health", domain: "2020", mark: "/assets/marks/whitetulip.webp", gen: "logo", tint: "oklch(70% .12 220)",
