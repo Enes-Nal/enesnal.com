@@ -33,7 +33,7 @@ function layout(meta, body) {
   const vars = {
     title: meta.title ? `${meta.title} · Enes Nal` : "Enes Nal",
     ogTitle: meta.title || "Enes Nal",
-    description: meta.description || "Software engineer and founder of ClipKit. Web developer at Well-X.",
+    description: meta.description || "Software engineer and founder of ClipKit. Lead software engineer at Well-X.",
     canonical: `https://enesnal.com${meta.path || "/"}`,
     ogType: meta.ogType || "website",
     scripts: (meta.scripts || ["/app.js"]).map((s) => `<script src="${s}?v=${V}" defer></script>`).join("\n  "),

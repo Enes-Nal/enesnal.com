@@ -63,12 +63,6 @@
       note: "Certified technicians for wheelchair repair, stairlift installs, ramps and white-glove delivery.",
       chips: ["Repairs", "Installs", "Delivery"],
     },
-    resume: {
-      name: "Resume Match", url: "https://resumeai.enesnal.com", domain: "resumeai.enesnal.com",
-      letter: "R", img: "resume",
-      note: "Scores a resume against a job, cites the evidence, then rewrites the weak lines.",
-      chips: ["React 19", "TypeScript", "LLMs"],
-    },
     cozybxd: {
       name: "Cozybxd", url: "https://cozybxd.enesnal.com", domain: "cozybxd.enesnal.com",
       markSvg: "m-cozy", img: "cozybxd",
@@ -81,14 +75,9 @@
       note: "A Discord bot that deletes messages with banned words and warns the sender. Word lists live in slash commands.",
       chips: ["Discord", "Node.js"],
     },
-    "wellnova-role": {
-      name: "WellNova Mobility", url: "https://www.wellnovamobility.com", domain: "Intern Lead",
-      mark: "/assets/marks/wellnova.webp", img: "wellnova",
-      note: "An AI voice agent that answers the phone, Make automations for leads, and a homepage that went from 8.6 MB to 1.1 MB.",
-    },
     blacksmith: {
-      name: "Black Smith Trade", domain: "2022 – 2024", mark: "/assets/marks/blacksmith.webp", gen: "logo", tint: "oklch(55% .14 260)",
-      note: "Pricing scripts, an inventory database and a faster sorting system for an online book seller.",
+      name: "Black Smith Trade", domain: "Software Developer", mark: "/assets/marks/blacksmith.webp", gen: "logo", tint: "oklch(55% .14 260)",
+      note: "The app that runs the family’s Amazon business. Before that, pricing scripts and an inventory database.",
     },
     whitetulip: {
       name: "White Tulip Health", domain: "2020", mark: "/assets/marks/whitetulip.webp", gen: "logo", tint: "oklch(70% .12 220)",
@@ -116,7 +105,7 @@
     "x-tray": { name: "Tray and Render", domain: "Experiment", glyph: "i-flask", img: "x-tray", note: "A sunken tray, a raised pick, and a Render button with a ring and a glow." },
     asu: {
       name: "Arizona State", domain: "Class of 2027", glyph: "i-cap", gen: "asu",
-      note: "B.S. in Computer Science on the software engineering track, with a 4.0 GPA.",
+      note: "B.S. in Computer Science on the software engineering track, with a 3.92 GPA.",
     },
     oss: {
       name: "Side projects", url: "https://github.com/Enes-Nal", domain: "github.com/Enes-Nal",
