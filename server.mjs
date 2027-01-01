@@ -1,7 +1,7 @@
 // Production server for enesnal.com (runs in Docker on the Coolify server).
 // It does what Vercel did: clean URLs (/blog/post serves blog/post.html and
 // /page.html redirects to /page), the cache headers from vercel.json, and the
-// two functions in api/, whose answers are cached in memory like Vercel's edge did.
+// functions in api/. Activity and tweet answers are cached in memory like Vercel's edge did.
 // Usage: node server.mjs   (PORT defaults to 3000, ROOT to ./public)
 import http from "node:http";
 import fs from "node:fs";
@@ -139,6 +139,9 @@ for (const name of ["activity", "tweet"]) {
   if (fs.existsSync(file)) apis.set(`/api/${name}`, { handler: require(file), cached: null, pending: null });
 }
 
+// Never cached: every request reads or changes the visitor total
+const visitors = require(path.join(here, "api", "visitors.js"));
+
 function refresh(api, req) {
   api.pending ??= runHandler(api.handler, req)
     .then((out) => {
@@ -174,6 +177,7 @@ const server = http.createServer((req, res) => {
 
   if (pathname === "/healthz") { res.writeHead(200, { "Content-Type": "text/plain" }); return res.end("ok"); }
 
+  if (pathname === "/api/visitors") return visitors(req, res);
   const api = apis.get(pathname);
   if (api) return void sendApi(req, res, api);
   if (pathname.startsWith("/api/")) { res.writeHead(404, { "Content-Type": "application/json" }); return res.end('{"error":"not found"}'); }

@@ -4,7 +4,10 @@
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
+import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
+
+const visitors = createRequire(import.meta.url)("../api/visitors.js"); // counts into .data/ locally
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const port = Number(process.argv[2]) || 4321;
@@ -26,6 +29,7 @@ function resolve(urlPath) {
 
 http.createServer((req, res) => {
   const { pathname } = new URL(req.url, "http://localhost");
+  if (pathname === "/api/visitors") return visitors(req, res);
   // /api/tweet needs X credentials, so locally it answers with nothing,
   // or with a sample post when started as: TWEET_DEMO=1 node scripts/serve.mjs
   if (pathname === "/api/tweet") {

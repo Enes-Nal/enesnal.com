@@ -20,19 +20,19 @@
       name: "ClipKit", url: "https://clipkit.net", domain: "clipkit.net",
       mark: "/assets/marks/clipkit.webp", img: "clipkit",
       note: "A free desktop app for stream clippers. Watch Twitch and Kick side by side, clip the last 30 seconds in one press, get captioned vertical videos.",
-      chips: ["Free", "Twitch + Kick", "Windows · macOS · Linux"],
+      chips: ["20,400+ clips made", "400+ monthly users", "800+ streamers clipped"],
     },
     clipperland: {
       name: "Clipperland", url: "https://clipper.land", domain: "clipper.land",
       mark: "/assets/marks/clipperland.svg", img: "clipperland",
       note: "ClipKit’s free library for clippers: sound effects, meme overlays, gameplay backgrounds and caption styles. No watermark, and it’s built into the app.",
-      chips: ["Free", "Built into ClipKit", "Next.js"],
+      chips: ["190+ free assets", "Built into ClipKit"],
     },
     prefr: {
       name: "Prefr", url: "https://prefr.dev", domain: "prefr.dev",
       mark: "/assets/marks/prefr.svg", img: "prefr",
       note: "15,000+ hand-picked UI references, searchable like you talk: by component, colour, mood or maker. Your AI can search it too, over MCP.",
-      chips: ["15k+ references", "MCP server", "Self-hosted"],
+      chips: ["15,400+ references", "34 categories", "MCP server"],
     },
     wellx: {
       name: "Well-X", url: "https://groupwellx.com", domain: "groupwellx.com",
@@ -76,7 +76,8 @@
       chips: ["Discord", "Node.js"],
     },
     blacksmith: {
-      name: "Black Smith Trade", domain: "Software Developer", mark: "/assets/marks/blacksmith.webp", gen: "logo", tint: "oklch(55% .14 260)",
+      name: "Black Smith Trade", url: "https://blacksmithtrade.com", domain: "blacksmithtrade.com",
+      mark: "/assets/marks/blacksmith.svg", img: "blacksmith",
       note: "The app that runs an Amazon seller. Before that, pricing scripts and an inventory database.",
     },
     whitetulip: {
@@ -752,6 +753,20 @@
   tickClock();
   setInterval(tickClock, 15000);
 
+  /* Visitor count (api/visitors.js). Each browser is counted once; the number
+     stays hidden if the server can't give one. Prerendered pages wait until shown. */
+  new Promise((r) => (document.prerendering ? addEventListener("prerenderingchange", r, { once: true }) : r()))
+    .then(() => fetch("/api/visitors", { method: store.get("counted") ? "GET" : "POST" }))
+    .then((r) => (r.ok ? r.json() : null)).then((d) => {
+      if (!d) return;
+      store.set("counted", "1");
+      if (!(d.count > 0)) return;
+      $$("[data-visitors]").forEach((el) => {
+        el.innerHTML = `Total visitors <b>${d.count.toLocaleString("en-US")}</b>`;
+        el.hidden = false;
+      });
+    }).catch(() => {});
+
   /* ------------------------------------------------------------------
      Activity board + snake
      ------------------------------------------------------------------ */
@@ -763,7 +778,7 @@
   const pad = $(".pad");
   let data = null, weeks = [], cols = 0, cells = [], lv = [], base = [];
   let snake = [], dir = [1, 0], nextDir = [1, 0], mode = "auto", running = false, visible = false, timer = 0, score = 0, grow = 0;
-  const defaultSub = subEl.textContent;
+  let defaultSub = subEl.textContent;
   const hint = () => (canHover.matches ? "eaten. Arrow keys or WASD to steer, Esc to stop." : "eaten. Swipe the board or use the arrows.");
 
   async function loadActivity() {
@@ -1014,6 +1029,7 @@
 
   loadActivity().then((d) => {
     data = d;
+    if (d?.gitlab) defaultSub = `contributions in the last year: ${d.github.toLocaleString("en-US")} on GitHub, ${d.gitlab.toLocaleString("en-US")} on GitLab.`;
     if (!d) { subEl.textContent = "Activity is taking a break. See it on GitHub."; return; }
     weeks = toWeeks(d.days);
     renderBoard();

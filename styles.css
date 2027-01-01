@@ -499,6 +499,13 @@ main { flex: 1; padding-top: calc(var(--space-page) + var(--banner-pad)); }
 .mini-copy:hover { color: var(--fg-4); background: var(--bg-2); }
 .mini-copy .ic { width: .8125rem; height: .8125rem; }
 .clock { display: inline-flex; align-items: center; gap: .5rem; font-variant-numeric: tabular-nums; }
+.foot-row [data-visitors][hidden] { display: none; }
+[data-visitors] b { font-weight: 500; color: var(--fg-4); font-variant-numeric: tabular-nums; }
+/* Keeps its line while the number loads, so nothing jumps */
+.visits { font-size: var(--text-sm); color: var(--fg-2); }
+.visits[hidden] { display: block; visibility: hidden; }
+.visits[hidden]::before { content: "\a0"; }
+.head-link .link + .link { margin-left: .75rem; }
 .clock-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--dot, oklch(75% .17 75)); box-shadow: 0 0 0 3px color-mix(in oklab, var(--dot, oklch(75% .17 75)) 22%, transparent); }
 .seg.theme { margin-left: 0; }
 .seg.theme button { padding: .25rem .5rem; }

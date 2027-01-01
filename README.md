@@ -12,9 +12,10 @@ Personal site of Enes Nal. Plain HTML, CSS and JavaScript with a tiny zero-depen
 - `assets/fonts/`: Geist and Geist Mono, served from the site
 - `demos/`: standalone demo pages embedded by the experiments page
 - `server.mjs`: the production server (clean URLs like Vercel's `cleanUrls`, cache headers, brotli/gzip, `/api/*` with an in-memory cache standing in for Vercel's edge cache)
-- `api/activity.js`: function that serves the public GitHub contribution calendar (cached 6 h at the edge)
+- `api/activity.js`: function that adds up the GitHub and GitLab contribution calendars (cached 6 h). GitLab's public calendar stays empty until "Include private contributions on my profile" is on, so until then its days come from `assets/gitlab.json`
 - `api/tweet.js`: function that returns the latest post from @enescreates if it is under an hour old, for the status island (cached 5 min at the edge). Needs `X_BEARER_TOKEN` set in Coolify → enesnal → Environment Variables; without it the island simply never shows a post. `X_USER_ID` is optional.
-- `assets/activity.json`: fallback snapshot, refresh with `node scripts/activity-snapshot.cjs`
+- `api/visitors.js`: the total visitors shown under the intro and in the footer. Each browser counts once; no IP addresses are stored. The total is kept in `/data/visitors.json`, so Coolify → enesnal → Persistent Storage needs a volume mounted at `/data`, or the count restarts at zero on every deploy.
+- `assets/activity.json`: fallback snapshot; refresh it and `assets/gitlab.json` with `node scripts/activity-snapshot.cjs`
 - `assets/previews/`: 960×480 screenshots used by the hover cards
 - `DESIGN.md`: the design system
 
