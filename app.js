@@ -116,12 +116,12 @@
   };
 
   const markHTML = (p, cls = "mark") =>
-    p.mark ? `<img class="${cls}" src="${p.mark}" alt="" width="18" height="18">`
+    p.mark ? `<img class="${cls}" src="${p.mark}${VER}" alt="" width="18" height="18">`
     : p.markSvg ? `<svg class="${cls}"><use href="#${p.markSvg}"/></svg>`
     : p.letter ? `<span class="${cls} glyph letter">${p.letter}</span>`
     : `<span class="${cls} glyph"><svg><use href="#${p.glyph}"/></svg></span>`;
 
-  const shot = (name) => `<img src="/assets/previews/${name}.webp" alt="" width="960" height="480" decoding="async" loading="lazy">`;
+  const shot = (name) => `<img src="/assets/previews/${name}.webp${VER}" alt="" width="960" height="480" decoding="async" loading="lazy">`;
 
   function frameHTML(k) {
     const p = P[k];
@@ -136,7 +136,7 @@
         <span class="msg bot"><i style="--c:oklch(60% .2 256)"></i><span>Message removed: disallowed word.</span></span>
       </span></span>`;
     }
-    if (p.gen === "logo") return `<span class="gen gen-logo" style="--tint:${p.tint}"><img src="${p.mark}" alt=""></span>`;
+    if (p.gen === "logo") return `<span class="gen gen-logo" style="--tint:${p.tint}"><img src="${p.mark}${VER}" alt=""></span>`;
     if (p.gen === "medal") return `<span class="gen gen-medal"><svg viewBox="0 0 200 100" aria-hidden="true">
         <path d="M86 6h28l-6 34h-16Z" fill="#c8102e"/><path d="M94 6h12l-2 34h-8Z" fill="#fff"/><path d="M98 6h4l-.5 34h-3Z" fill="#1d4ed8"/>
         <circle cx="100" cy="62" r="26" fill="url(#gm)"/><circle cx="100" cy="62" r="20" fill="none" stroke="#fff6" stroke-width="1.5"/>
@@ -690,7 +690,7 @@
   addEventListener("scroll", () => { if (mx > -999) hf ||= requestAnimationFrame(() => { hf = 0; hitTest(document.elementFromPoint(mx, my)); }); }, { passive: true });
   // Warm the images so the first hover is instant. Only where hover cards can
   // open (a mouse), only once the page has loaded, and never on Save-Data.
-  const warm = () => Object.keys(P).forEach((k) => { if (P[k].img) new Image().src = `/assets/previews/${P[k].img}.webp`; });
+  const warm = () => Object.keys(P).forEach((k) => { if (P[k].img) new Image().src = `/assets/previews/${P[k].img}.webp${VER}`; });
   const idle = () => (window.requestIdleCallback ? requestIdleCallback(warm, { timeout: 4000 }) : setTimeout(warm, 1500));
   if (canHover.matches && !navigator.connection?.saveData) document.readyState === "complete" ? idle() : addEventListener("load", idle, { once: true });
 

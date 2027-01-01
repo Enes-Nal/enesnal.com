@@ -27,7 +27,13 @@ const partial = (name) => read(`partials/${name}.html`);
 // and still get the new ones the moment a deploy changes them.
 const hash = createHash("sha256");
 for (const f of ["styles.css", "app.js", "banner.js", "experiments.js"]) hash.update(fs.readFileSync(path.join(ROOT, f)));
+// The icons and screenshots too: app.js and versionImages() put the version on
+// their addresses, so browsers and Cloudflare never show an old picture.
+for (const dir of ["assets/marks", "assets/previews"]) {
+  for (const f of fs.readdirSync(path.join(ROOT, dir)).sort()) hash.update(fs.readFileSync(path.join(ROOT, dir, f)));
+}
 const V = hash.digest("hex").slice(0, 10);
+const versionImages = (html) => html.replace(/(src=")(\/assets\/(?:marks|previews)\/[^"?]+)(")/g, `$1$2?v=${V}$3`);
 
 function layout(meta, body) {
   const vars = {
@@ -47,7 +53,7 @@ function layout(meta, body) {
     .replace("{{> footer}}", partial("footer"))
     .replace("{{body}}", () => body);
   for (const [k, v] of Object.entries(vars)) html = html.replaceAll(`{{${k}}}`, k === "scripts" ? v : esc(v));
-  return html;
+  return versionImages(html);
 }
 
 /* ---------- Markdown (the small subset the posts use) ---------- */
